@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B47D6">
+<title>Contoh Sistem Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FA; --card:#FFFFFF; --ink:#141A2E; --muted:#5A6275; --line:#E3E7F0;
+  --brand:#2B47D6; --brand-dark:#1C2F9E; --brand-soft:#E8ECFF;
+  --hotel:#0D9488; --hotel-soft:#D9F3EF; --hotel-text:#115E59;
+  --cafe:#7C3AED; --cafe-soft:#EDE7FE; --cafe-text:#5B21B6;
+  --good:#15803D; --good-soft:#E3F6E8; --bad:#D92D20; --bad-soft:#FDE8E6;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;line-height:1.25}
+h2{font-size:1.2rem;font-weight:800}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.app{display:grid;min-height:100dvh;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
+.app>*{min-width:0}
+.top{background:var(--brand);color:#fff;padding:14px 18px 64px;border-radius:0 0 28px 28px}
+.top a.back{color:#fff;opacity:.85;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-block;padding:4px 0}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top .hello{font-size:.95rem;opacity:.85}
+.top .who{font-size:1.45rem;font-weight:800}
+.top .today{font-size:.85rem;opacity:.85;margin-top:2px}
+.demo-badge{font-size:.75rem;font-weight:700;background:#FFD54A;color:#3A2C00;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.role{display:flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.16);padding:6px 6px 6px 14px;border-radius:14px}
+.role label{font-size:.85rem;font-weight:600;white-space:nowrap}
+.role select{flex:1;min-width:0;border:0;border-radius:10px;padding:10px 12px;background:#fff;color:var(--brand-dark);font-weight:700}
+main{position:relative;z-index:1;padding:0 16px 120px;margin:-48px auto 0;max-width:1100px;width:100%}
+section.tab{display:none}
+section.tab.on{display:block}
+.stack>*+*{margin-top:14px}
+
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));padding:4px 4px calc(6px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -6px 20px rgba(20,26,46,.06)}
+nav.tabs button{border:0;background:none;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.76rem;font-weight:700;color:var(--muted);min-height:56px}
+nav.tabs svg{width:23px;height:23px}
+nav.tabs .ic{display:grid;place-items:center;width:100%;max-width:52px;height:32px;border-radius:99px}
+nav.tabs .short{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.tabs button[aria-current=page]{color:var(--brand)}
+nav.tabs button[aria-current=page] .ic{background:var(--brand-soft)}
+nav.tabs .full{display:none}
+@media (max-width:859px){nav.tabs .extra{display:none}}
+
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(20,26,46,.05),0 6px 18px rgba(20,26,46,.05)}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.sub-h{color:var(--muted);font-size:.9rem;margin-top:2px}
+.head{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,26,46,.05),0 6px 18px rgba(20,26,46,.05)}
+.head .grow{flex:1;min-width:0}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;flex:none}
+.ico svg{width:24px;height:24px}
+.s-hotel{background:var(--hotel-soft);color:var(--hotel-text)} .s-cafe{background:var(--cafe-soft);color:var(--cafe-text)} .s-brand{background:var(--brand-soft);color:var(--brand-dark)}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(20,26,46,.05),0 6px 18px rgba(20,26,46,.05);border:0;text-align:left;width:100%}
+.stat .v{font-size:1.4rem;font-weight:800;margin:2px 0 2px}
+.stat .k{font-size:.86rem;color:var(--muted);font-weight:600}
+.stat .x{font-size:.8rem;color:var(--muted)}
+.stat.wide{grid-column:1/-1}
+
+.btn{border:0;background:var(--brand);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;min-height:48px}
+.btn.sec{background:var(--brand-soft);color:var(--brand-dark)}
+.btn.good{background:var(--good)}
+.btn.cafe{background:var(--cafe)}
+.btn.sm{min-height:42px;padding:8px 14px;font-size:.9rem}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.card h2+.item,.card h3+.item,.card .sub-h+.item,.list>.item:first-child{border-top:0}
+.item .grow{flex:1;min-width:0}
+.item b{display:block}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--good-soft);color:#166534}
+.tag.wait{background:#FEF3C7;color:#92400E}
+.tag.info{background:var(--brand-soft);color:var(--brand-dark)}
+.tag.cafe{background:var(--cafe-soft);color:var(--cafe-text)}
+.empty{color:var(--muted);font-size:.92rem;padding:10px 0}
+
+/* papan kamar */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted);margin:8px 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.room{border:0;border-left:6px solid var(--c);background:var(--s);color:var(--t);border-radius:14px;padding:10px 10px 10px 12px;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:1px}
+.room .no{font-size:1.3rem;font-weight:800;color:var(--ink)}
+.room .tp{font-size:.78rem;color:var(--muted);font-weight:600}
+.room .st{font-size:.8rem;font-weight:800;margin-top:auto}
+.room .gs{font-size:.78rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.cal{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.cal table{border-collapse:separate;border-spacing:3px;font-size:.78rem}
+.cal th{font-weight:600;color:var(--muted);padding:0 2px;white-space:nowrap;line-height:1.2}
+.cal th.rn{text-align:left;padding-right:6px;color:var(--ink);font-weight:800}
+.cal th.today{color:var(--hotel-text);font-weight:800}
+.cal td{min-width:34px;height:30px;border-radius:7px;background:var(--bg)}
+.cal td{text-align:center;color:#fff;font-weight:800;font-size:.72rem}
+.cal td.m{background:var(--brand)} .cal td.p{background:var(--hotel)} .cal td.x{background:#98A2B3}
+
+/* form */
+.form label,.fl{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+.form input,.form select,.inp{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);min-height:48px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+.err{color:var(--bad);font-weight:700;font-size:.9rem;margin-top:10px}
+.seg{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
+.seg label{margin:0;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;background:var(--bg);font-weight:700;font-size:.92rem;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--brand);color:#fff;border-color:var(--brand)}
+.seg label:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:2px}
+.seg label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.search{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--card);padding:9px 14px;border-radius:99px;font-size:.88rem;font-weight:700;min-height:42px}
+.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* folio & struk */
+.fol{width:100%;border-collapse:collapse;font-size:.94rem}
+.fol td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.fol td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.fol tr.tot td{font-weight:800;font-size:1.08rem;border-top:2px solid var(--ink)}
+.fol tr.min td{color:var(--good)}
+.fol .src{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--cafe-soft);color:var(--cafe-text);margin-left:4px}
+.struk{background:#FFFDF5;border:1.5px dashed #D0C9A8;border-radius:14px;padding:14px 16px;font-size:.9rem}
+.struk .c{text-align:center}
+.struk hr{border:0;border-top:1.5px dashed #D0C9A8;margin:8px 0}
+.struk .ln{display:flex;justify-content:space-between;gap:10px}
+.qr{width:150px;height:150px;margin:8px auto;border-radius:12px;background:
+  repeating-linear-gradient(90deg,#141A2E 0 8px,#fff 8px 14px),repeating-linear-gradient(0deg,#141A2E 0 6px,#fff 6px 15px);background-blend-mode:screen;border:8px solid #fff;outline:1.5px solid var(--line)}
+
+/* kasir */
+.menu-h{font-weight:800;margin:14px 0 8px;color:var(--muted);font-size:.9rem}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.mi{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;text-align:left;min-height:78px;display:flex;flex-direction:column;justify-content:space-between}
+.mi b{font-size:.96rem;line-height:1.25}
+.mi span{font-size:.86rem;color:var(--muted);font-weight:600}
+.mi .q{position:absolute;top:-8px;right:-6px;background:var(--acc,var(--cafe));color:#fff;font-size:.8rem;font-weight:800;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 6px}
+.mi.in{border-color:var(--acc,var(--cafe));background:var(--acc-soft,var(--cafe-soft))}
+.ci{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ci:first-child,.card h2+.ci{border-top:0}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:1.1rem}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin:12px 0}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;display:none;box-shadow:0 8px 24px rgba(20,26,46,.25)}
+.cartbar.show{display:block}
+
+.bar{margin-top:12px}
+.bar .lb{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+.bar .track{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:4px}
+.bar .fill{height:100%;border-radius:99px}
+
+.note{font-size:.86rem;color:#4A3F12;background:#FFF8DB;border-radius:16px;padding:12px 14px}
+.note button{border:0;background:none;color:var(--brand-dark);font-weight:800;text-decoration:underline;padding:4px 0}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 20px 60px rgba(20,26,46,.3);color:var(--ink)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(20,26,46,.55);overflow:hidden;overscroll-behavior:contain}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 14px 10px 18px;position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid var(--line)}
+dialog h1{font-size:1.15rem;font-weight:800}
+dialog .x{border:0;background:var(--bg);width:44px;height:44px;border-radius:12px;font-size:1.3rem;font-weight:700;flex:none}
+dialog .db{padding:4px 18px 20px}
+@media (max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh}}
+
+.dash .big{font-size:clamp(2rem,9vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
+.dash .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:10px 0 6px}
+.pill{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:14px}
+.pill button{border:0;background:none;padding:8px 12px;border-radius:11px;font-weight:700;font-size:.88rem;min-height:40px;color:var(--muted)}
+.pill button[aria-pressed=true]{background:var(--card);color:var(--brand-dark);box-shadow:0 1px 3px rgba(20,26,46,.15)}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.split2>div{border-radius:16px;padding:12px}
+.split2 span{display:block;font-size:.85rem;font-weight:700}
+.split2 b{font-size:1.15rem}
+.split2 .k1{background:var(--hotel-soft)} .split2 .k1 span{color:var(--hotel-text)}
+.split2 .k2{background:var(--cafe-soft)} .split2 .k2 span{color:var(--cafe-text)}
+.split2 .dim{opacity:.4}
+svg.chart{width:100%;height:auto;max-height:240px;display:block;margin-top:10px}
+svg.chart text{font-size:17px;fill:var(--muted);font-family:inherit}
+.leg{display:flex;gap:14px;font-size:.84rem;color:var(--muted);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:860px){
+  .app{grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr}
+  .top{grid-column:1/-1;padding:16px 32px 70px}
+  .top-inner{max-width:1340px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .role{margin-top:0;width:380px}
+  nav.tabs{position:sticky;top:0;align-self:start;grid-template-columns:1fr;border:0;background:none;box-shadow:none;padding:0 12px;gap:6px;margin-top:18px}
+  nav.tabs button{flex-direction:row;gap:10px;font-size:.96rem;padding:8px;border-radius:16px;background:var(--card);box-shadow:0 1px 2px rgba(20,26,46,.05);min-height:52px;text-align:left}
+  nav.tabs button[aria-current=page]{background:var(--brand);color:#fff}
+  nav.tabs button[aria-current=page] .ic{background:rgba(255,255,255,.18)}
+  nav.tabs .ic{width:36px;flex:none}
+  nav.tabs .short{display:none} nav.tabs .full{display:inline}
+  nav.tabs .more{display:none}
+  main{padding:0 32px 40px;margin:-48px 0 0;max-width:1100px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .cols.wide{grid-template-columns:1.5fr 1fr}
+  .cols>*+*{margin-top:0}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .cartbar{display:none!important}
+  .toast{bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <a class="back" href="index.html">‹ Pilih sistem</a>
+        <div class="top-row">
+          <div>
+            <p class="hello">Assalamualaikum,</p>
+            <h1 class="who" id="who">Bang</h1>
+            <p class="today">Sistem Hotel · Sabtu, 28 November 2026</p>
+          </div>
+          <span class="demo-badge">Contoh tampilan</span>
+        </div>
+      </div>
+      <div class="role">
+        <label for="roleSel">Masuk sebagai</label>
+        <select id="roleSel">
+          <option value="own">Pemilik (semua menu)</option>
+          <option value="fo">Front office</option>
+          <option value="hk">Housekeeping</option>
+          <option value="kas">Kasir cafe</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="nav" aria-label="Menu"></nav>
+
+  <main>
+    <section class="tab on" id="t-beranda"></section>
+    <section class="tab" id="t-kamar"></section>
+    <section class="tab" id="t-cekin"></section>
+    <section class="tab" id="t-hk"></section>
+    <section class="tab" id="t-tamu"></section>
+    <section class="tab" id="t-cafe"></section>
+    <section class="tab" id="t-beli"></section>
+    <section class="tab" id="t-gaji"></section>
+    <section class="tab" id="t-lap"></section>
+    <p class="note" style="margin-top:18px"><b>Ini contoh tampilan.</b> Semua nama tamu, karyawan, kamar, harga, dan angka di sini contoh (fiktif), bukan data hotel asli. Perubahan yang Abang coba hanya tersimpan di HP/laptop ini. <button type="button" id="resetBtn">Kembalikan data contoh</button></p>
+  </main>
+</div>
+<button class="btn cafe cartbar" id="cartbar" type="button"></button>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg" closedby="any" aria-labelledby="dlgT">
+  <div class="dh"><h1 id="dlgT"></h1><button class="x" type="button" aria-label="Tutup" onclick="dlg.close()">×</button></div>
+  <div class="db" id="dlgB"></div>
+</dialog>
+
+<script src="hotel-data.js"></script>
+<script>
+const dlg=$('#dlg');
+function openDlg(title,html,mount){$('#dlgT').textContent=title;$('#dlgB').innerHTML=html;if(!dlg.open)dlg.showModal();$('#dlgB').scrollTop=0;dlg.scrollTop=0;mount&&mount($('#dlgB'));const af=$('#dlgB [autofocus]');af&&af.focus()}
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),3400)}
+/* ---------- menu & navigasi ---------- */
+const IC={beranda:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',kamar:'M3 19V7M3 13h18v6M21 19v-4a3 3 0 0 0-3-3h-7v1M7 11.5a1.5 1.5 0 1 0 0-.01',
+ cekin:'M21 8a5 5 0 1 1-9.6 2L4 17.5V21h3.5v-2h2v-2h2l1.5-1.5A5 5 0 0 1 21 8zM16.5 7.5h.01',hk:'M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4zM18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+ tamu:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3 3 0 1 0 0-.01M21 19v-1a4 4 0 0 0-3-3.9M16 4.2a3 3 0 0 1 0 5.6',cafe:'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3',
+ beli:'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',gaji:'M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',lap:'M4 20V10M10 20V4M16 20v-7M22 20H2',more:'M5 12h.01M12 12h.01M19 12h.01'};
+const svg=(id,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[id]}"/></svg>`;
+const MODS=[{id:'beranda',l:'Beranda',r:'own fo hk kas'},{id:'kamar',l:'Kamar & Reservasi',s:'Kamar',r:'own fo'},{id:'cekin',l:'Check-in / Check-out',s:'Check-in',r:'own fo'},
+ {id:'hk',l:'Housekeeping',s:'Bersih',r:'own fo hk'},{id:'tamu',l:'Daftar tamu',s:'Tamu',r:'own fo'},{id:'cafe',l:'Kasir Cafe',s:'Cafe',r:'own kas'},
+ {id:'beli',l:'Pembelian',s:'Belanja',r:'own kas'},{id:'gaji',l:'Gaji & Kasbon',s:'Gaji',r:'own'},{id:'lap',l:'Laporan',r:'own'}];
+const allowed=()=>MODS.filter(m=>m.r.split(' ').includes(S.role));
+let TAB='beranda';
+function renderNav(){const a=allowed(),many=a.length>5,nav=$('#nav');
+  nav.style.setProperty('--n',many?5:a.length);
+  nav.innerHTML=a.map((m,i)=>`<button type="button" data-t="${m.id}" class="${many&&i>=4?'extra':''}"><span class="ic">${svg(m.id)}</span><span class="short">${m.s||m.l}</span><span class="full">${m.l}</span></button>`).join('')
+   +(many?`<button type="button" class="more" id="moreBtn"><span class="ic">${svg('more',3)}</span><span>Lainnya</span></button>`:'');
+  $$('#nav [data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+  const mb=$('#moreBtn');if(mb)mb.onclick=()=>openDlg('Menu lainnya',`<div class="list">${a.slice(4).map(m=>`<button class="item" style="width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left" data-go="${m.id}"><span class="ico s-brand">${svg(m.id)}</span><span class="grow"><b>${m.l}</b></span><span aria-hidden="true">›</span></button>`).join('')}</div>`,b=>b.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{dlg.close();go(x.dataset.go)}));
+  markNav()}
+function markNav(){const a=allowed(),many=a.length>5,ix=a.findIndex(m=>m.id===TAB);
+  $$('#nav [data-t]').forEach(b=>b.dataset.t===TAB?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const mb=$('#moreBtn');if(mb){if(many&&ix>=4&&innerWidth<860)mb.setAttribute('aria-current','page');else mb.removeAttribute('aria-current')}}
+function go(t){if(!allowed().some(m=>m.id===t))t='beranda';TAB=t;$$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));markNav();updateCartbar();window.scrollTo({top:0})}
+const srcTag=r=>srcOf(r)==='Website'?'<span class="tag" style="background:var(--hotel-soft);color:var(--hotel-text)">Website</span>':'<span class="tag" style="background:var(--bg);color:var(--muted)">'+srcOf(r)+'</span>';
+const payTag=r=>{const p=payStatus(r);return `<span class="tag ${p==='Lunas'?'ok':p==='DP'?'info':'wait'}">${p==='DP'?'DP '+rp(r.dp):p}</span>`};
+const headHTML=(id,title,sub,acc,right)=>`<div class="head"><span class="ico ${acc||'s-hotel'}">${svg(id)}</span><div class="grow"><h2>${title}</h2><p class="sub-h">${sub}</p></div>${right||''}</div>`;
+
+
+/* ---------- dashboard pemasukan (pemilik) ---------- */
+const DASH={f:'semua',p:'bulan'};
+function dashHTML(){
+  const rg={hari:[TK,TK],minggu:[addK(TK,-6),TK],bulan:[BULAN0,TK]}[DASH.p];
+  const P=S.pays.filter(p=>p.d>=rg[0]&&p.d<=rg[1]);
+  const kamar=sum(P.filter(p=>p.src==='kamar'),p=>p.amt),cafe=sum(P.filter(p=>p.src==='cafe'),p=>p.amt);
+  const viaPaid=P.filter(p=>p.via==='kamar');
+  const ch=S.charges.filter(c=>c.d>=rg[0]&&c.d<=rg[1]);
+  const chOpen=ch.filter(c=>{const r=S.res.find(x=>x.id===c.resId);return r&&r.status==='menginap'});
+  const total=DASH.f==='kamar'?kamar:DASH.f==='cafe'?cafe:kamar+cafe;
+  const PN={hari:'hari ini',minggu:'7 hari terakhir',bulan:'bulan ini (1–28 Nov)'}[DASH.p];
+  const FN={semua:'Total pemasukan',kamar:'Pemasukan kamar hotel',cafe:'Pemasukan cafe'}[DASH.f];
+  const n=DASH.p==='bulan'?28:7,days=[];for(let i=n-1;i>=0;i--)days.push(addK(TK,-i));
+  const vals=days.map(d=>{const q=S.pays.filter(p=>p.d===d);return[DASH.f==='cafe'?0:sum(q.filter(p=>p.src==='kamar'),p=>p.amt),DASH.f==='kamar'?0:sum(q.filter(p=>p.src==='cafe'),p=>p.amt)]});
+  const W=600,H=170,T=24,max=Math.max(...vals.map(v=>v[0]+v[1]),1),bw=W/n,gap=n>10?3:10;
+  const y=v=>v/max*(H-T);
+  let g=`<svg class="chart" viewBox="0 0 ${W} ${H+26}" role="img" aria-label="Grafik pemasukan harian ${PN}: kamar dan cafe bertumpuk. Tertinggi ${rp(max)}.">`;
+  g+=`<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#E3E7F0"/><text x="0" y="16">${rp(max)}</text>`;
+  vals.forEach(([a,b],i)=>{const x=i*bw+gap/2,w=bw-gap,ha=y(a),hb=y(b);
+    g+=`<g><title>${tgl(days[i])}: kamar ${rp(a)}, cafe ${rp(b)}</title>`;
+    if(a)g+=`<rect x="${x}" y="${H-ha}" width="${w}" height="${ha}" rx="3" fill="var(--hotel)"/>`;
+    if(b)g+=`<rect x="${x}" y="${H-ha-hb-(a?2:0)}" width="${w}" height="${hb}" rx="3" fill="var(--cafe)"/>`;
+    g+='</g>';
+    if(n===7||i%4===0||i===n-1)g+=`<text x="${i===n-1?W:x+w/2}" y="${H+22}" text-anchor="${i===n-1?'end':'middle'}" ${days[i]===TK?'style="fill:var(--ink);font-weight:800"':''}>${days[i]===TK?'Hari ini':parse(days[i]).getDate()+(n===7?' '+BLN[parse(days[i]).getMonth()]:'')}</text>`});
+  g+='</svg>';
+  return `<div class="card dash"><div class="row" style="justify-content:space-between"><h2>Pemasukan hotel</h2><span class="small muted">kamar + cafe</span></div>
+    <div class="ctl"><div class="pill" role="group" aria-label="Tampilkan">${[['semua','Semua'],['kamar','Kamar hotel'],['cafe','Cafe']].map(([v,l])=>`<button type="button" data-df="${v}" aria-pressed="${DASH.f===v}">${l}</button>`).join('')}</div>
+    <div class="pill" role="group" aria-label="Periode">${[['hari','Hari ini'],['minggu','7 hari'],['bulan','Bulan ini']].map(([v,l])=>`<button type="button" data-dp="${v}" aria-pressed="${DASH.p===v}">${l}</button>`).join('')}</div></div>
+    <p class="muted" style="font-weight:600">${FN} ${PN}</p><p class="big num" id="dashTotal">${rp(total)}</p>
+    <div class="split2"><div class="k1 ${DASH.f==='cafe'?'dim':''}"><span>Kamar hotel</span><b class="num">${rp(kamar)}</b><p class="small muted">DP, booking website & pelunasan</p></div>
+      <div class="k2 ${DASH.f==='kamar'?'dim':''}"><span>Cafe</span><b class="num">${rp(cafe)}</b><p class="small muted">langsung ${rp(cafe-sum(viaPaid,p=>p.amt))} · lewat tagihan kamar ${rp(sum(viaPaid,p=>p.amt))}</p></div></div>
+    <p class="small" style="margin-top:12px;background:var(--cafe-soft);color:var(--cafe-text);padding:10px 12px;border-radius:12px"><b>Pesanan cafe ke tagihan kamar ${PN}: ${ch.length} pesanan (${rp(sum(ch,c=>c.amt))}).</b> ${chOpen.length?`${chOpen.length} pesanan (${rp(sum(chOpen,c=>c.amt))}) masih menunggu tamu check-out, belum dihitung sebagai pemasukan.`:'Semua sudah dibayar saat check-out.'}</p>
+    <p style="font-weight:700;margin-top:16px">Pemasukan per hari${DASH.p==='hari'?' (7 hari terakhir)':''}</p>${g}
+    <div class="leg">${DASH.f!=='cafe'?'<span><i style="background:var(--hotel)"></i>Kamar</span>':''}${DASH.f!=='kamar'?'<span><i style="background:var(--cafe)"></i>Cafe</span>':''}</div></div>`;
+}
+
+/* ---------- Beranda ---------- */
+function renderBeranda(){
+  const cnt=k=>ROOMS.filter(r=>rstat(r.no)===k).length;
+  const arr=S.res.filter(r=>r.in===TK&&(r.status==='dipesan'||r.status==='menginap'));
+  const dep=S.res.filter(r=>r.out===TK&&r.status==='menginap').concat(S.res.filter(r=>r.status==='selesai'&&r.outActual===TK));
+  const cafeToday=sum(S.cafe.filter(c=>c.d===TK),c=>c.total);
+  const inhouse=S.res.filter(r=>r.status==='menginap');
+  const tagihan=sum(inhouse,r=>folio(r).sisa);
+  const role=S.role;
+  const roomStats=`
+    <button class="stat" data-go="kamar"><div class="k">Kamar terisi</div><div class="v num">${cnt('terisi')} <span class="small muted">dari ${ROOMS.length}</span></div><div class="x">Hunian ${Math.round(cnt('terisi')/ROOMS.length*100)}% malam ini</div></button>
+    <button class="stat" data-go="kamar"><div class="k">Kosong siap dijual</div><div class="v num" style="color:#166534">${cnt('siap')}</div><div class="x">${cnt('dipesan')} kamar lagi dipesan tamu hari ini</div></button>
+    <button class="stat" data-go="hk"><div class="k">Kamar kotor</div><div class="v num" style="color:var(--bad)">${cnt('kotor')}</div><div class="x">${cnt('bersih')} sedang dibersihkan · ${cnt('perbaikan')} perbaikan</div></button>`;
+  const foStats=`
+    <button class="stat" data-go="cekin"><div class="k">Check-in hari ini</div><div class="v num">${arr.length}</div><div class="x">${arr.filter(r=>r.status==='menginap').length} sudah datang</div></button>
+    <button class="stat" data-go="cekin"><div class="k">Check-out hari ini</div><div class="v num">${dep.length}</div><div class="x">${dep.filter(r=>r.status==='selesai').length} sudah pulang</div></button>`;
+  const moneyStats=`
+    <button class="stat" data-go="cafe"><div class="k">Penjualan cafe hari ini</div><div class="v num">${rp(cafeToday)}</div><div class="x">${S.cafe.filter(c=>c.d===TK).length} pesanan</div></button>
+    <button class="stat${role==='kas'?'':''}" data-go="${role==='kas'?'cafe':'cekin'}"><div class="k">Tagihan belum dibayar</div><div class="v num" style="color:#92400E">${rp(tagihan)}</div><div class="x">${inhouse.length} kamar menginap, dibayar saat check-out</div></button>`;
+  let stats='',lists='';
+  const li=(r,done,lbl)=>`<div class="item"><div class="grow"><b>${esc(r.nama)}</b><span class="small muted">Kamar ${roomLabel(r.room)} · ${tgl(r.in)}–${tgl(r.out)}</span></div><span class="tag ${done?'ok':'wait'}">${done?lbl[0]:lbl[1]}</span></div>`;
+  if(role==='own'||role==='fo'){stats=roomStats+foStats+moneyStats;
+    lists=`<div class="cols"><div class="card"><h2>Tamu datang hari ini</h2>${arr.map(r=>li(r,r.status==='menginap',['Sudah check-in','Belum datang'])).join('')||'<p class="empty">Tidak ada.</p>'}</div>
+      <div class="card"><h2>Tamu pulang hari ini</h2>${dep.map(r=>li(r,r.status==='selesai',['Sudah check-out','Belum check-out'])).join('')||'<p class="empty">Tidak ada.</p>'}</div></div>`}
+  else if(role==='hk'){stats=roomStats;
+    const dirty=ROOMS.filter(r=>['kotor','bersih'].includes(rstat(r.no)));
+    lists=`<div class="card"><h2>Kamar yang perlu dibersihkan</h2>${dirty.map(r=>`<div class="item"><div class="grow"><b>Kamar ${r.no}</b><span class="small muted">${r.tipe}</span></div><span class="tag ${rstat(r.no)==='kotor'?'wait':'info'}">${ST[rstat(r.no)].l}</span></div>`).join('')||'<p class="empty">Semua kamar sudah bersih.</p>'}
+      <button class="btn block" style="margin-top:10px" data-go="hk">Buka daftar housekeeping</button></div>`}
+  else{stats=moneyStats;
+    lists=`<div class="card"><h2>Pesanan cafe hari ini</h2>${S.cafe.filter(c=>c.d===TK).slice().reverse().map(saleItem).join('')}<button class="btn cafe block" style="margin-top:10px" data-go="cafe">Buka kasir cafe</button></div>`}
+  $('#t-beranda').innerHTML=`<div class="stack">${role==='own'?dashHTML():''}<div class="stats">${stats}</div>${lists}</div>`;
+  $$('#t-beranda [data-df]').forEach(b=>b.onclick=()=>{DASH.f=b.dataset.df;renderBeranda();$(`[data-df=${DASH.f}]`).focus()});
+  $$('#t-beranda [data-dp]').forEach(b=>b.onclick=()=>{DASH.p=b.dataset.dp;renderBeranda();$(`[data-dp=${DASH.p}]`).focus()});
+  $$('#t-beranda [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+function saleItem(c){return `<div class="item"><div class="grow"><b>${c.items.map(i=>i[0]+' ×'+i[1]).join(', ')}</b><span class="small muted">${c.jam} · ${c.cara==='Kamar'?'Masuk tagihan kamar '+c.room:c.cara}</span></div><b class="num">${rp(c.total)}</b></div>`}
+
+/* ---------- Kamar & Reservasi ---------- */
+function renderKamar(){
+  const days=[];for(let i=0;i<14;i++)days.push(addK(TK,i));
+  const cell=(no,k)=>{const r=S.res.find(x=>x.room===no&&x.status!=='batal'&&x.in<=k&&k<(x.outActual&&x.status==='selesai'?x.outActual:x.out));
+    if(!r)return `<td><span class="sr">kosong</span></td>`;const c=r.status==='dipesan'?'p':'m';return `<td class="${c}" title="${esc(r.nama)} (${r.status==='dipesan'?'dipesan':'menginap'} · ${srcOf(r)})"><span class="sr">${esc(r.nama)}</span>${srcOf(r)==='Website'?'<span class="w" aria-hidden="true">W</span>':''}</td>`};
+  $('#t-kamar').innerHTML=`<div class="stack">
+    ${headHTML('kamar','Kamar & Reservasi',`${ROOMS.length} kamar (contoh) · ketuk kamar untuk detail`,'s-hotel',`<button class="btn" id="newRes">+ Reservasi</button>`)}
+    <div class="card"><h2>Papan kamar hari ini</h2>
+      <div class="legend">${Object.entries(ST).map(([k,v])=>`<span><i style="background:${v.c}"></i>${v.l}</span>`).join('')}</div>
+      <div class="board">${ROOMS.map(r=>{const s=rstat(r.no),v=ST[s],g=stayOf(r.no)||arrOf(r.no);
+        return `<button class="room" data-room="${r.no}" style="--c:${v.c};--s:${v.s};--t:${v.t}"><span class="no">${r.no}</span><span class="tp">${r.tipe}</span>${g?`<span class="gs">${esc(g.nama)}</span>`:''}<span class="st">${v.l}</span></button>`}).join('')}</div>
+    </div>
+    <div class="card"><h2>Kalender reservasi 14 hari</h2>
+      <div class="legend"><span><i style="background:var(--brand)"></i>Menginap</span><span><i style="background:var(--hotel)"></i>Dipesan</span><span><i style="background:var(--bg);outline:1px solid var(--line)"></i>Kosong</span><span><b style="color:var(--hotel-text)">W</b> = pesan lewat website</span></div>
+      <p class="small muted">Geser tabel ke samping untuk lihat tanggal lain.</p>
+      <div class="cal"><table><thead><tr><th></th>${days.map((k,i)=>`<th class="${i===0?'today':''}">${i===0?'Hari<br>ini':parse(k).getDate()+'<br>'+HARI[parse(k).getDay()]}</th>`).join('')}</tr></thead>
+      <tbody>${ROOMS.map(r=>`<tr><th class="rn" scope="row">${r.no}</th>${days.map(k=>cell(r.no,k)).join('')}</tr>`).join('')}</tbody></table></div>
+    </div>
+    <div class="card"><h2>Reservasi mendatang</h2>${S.res.filter(r=>r.status==='dipesan').sort((a,b)=>a.in.localeCompare(b.in)).map(r=>`<div class="item"><div class="grow"><b>${esc(r.nama)}</b><span class="small muted">Kamar ${roomLabel(r.room)} · ${tgl(r.in)}–${tgl(r.out)} · ${malam(r.in,r.out)} malam</span></div><span style="text-align:right">${srcTag(r)}<br>${payTag(r)}</span></div>`).join('')}</div>
+  </div>`;
+  $('#newRes').onclick=()=>resDialog();
+  $$('#t-kamar [data-room]').forEach(b=>b.onclick=()=>roomDialog(b.dataset.room));
+}
+function roomDialog(no){
+  const r=room(no),s=rstat(no),st=stayOf(no),ar=arrOf(no);
+  let info=`<p><span class="tag" style="background:${ST[s].s};color:${ST[s].t}">${ST[s].l}</span></p><p style="margin-top:8px">${r.tipe} · ${rp(r.harga)} per malam <span class="muted small">(harga contoh)</span></p>`;
+  const g=st||ar;
+  if(g)info+=`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(g.nama)}</b><span class="small muted">${tgl(g.in)}–${tgl(g.out)} · ${g.tamu} orang · HP ${esc(g.hp)}${g.kode?' · kode '+g.kode:''}</span></div><span style="text-align:right">${srcTag(g)}<br>${payTag(g)}</span></div>`;
+  const acts=[];
+  if(st){acts.push(`<button class="btn sec" data-a="key">Buat kartu kunci</button>`,`<button class="btn" data-a="out">Lihat tagihan / Check-out</button>`)}
+  if(ar&&!st)acts.push(`<button class="btn" data-a="in">Check-in tamu ini</button>`);
+  if(!st&&S.roomSt[no]==='siap')acts.push(`<button class="btn sec" data-a="rusak">Tandai perbaikan</button>`);
+  if(S.roomSt[no]==='perbaikan')acts.push(`<button class="btn good" data-a="ok">Perbaikan selesai</button>`);
+  openDlg('Kamar '+no,info+`<div class="row" style="margin-top:16px">${acts.join('')}</div>`,b=>{
+    b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a;
+      if(a==='key')keyDialog(st);if(a==='out')checkoutDialog(st);if(a==='in')checkinDialog(ar);
+      if(a==='rusak'){S.roomSt[no]='perbaikan';commit();dlg.close();toast('Kamar '+no+' ditandai perbaikan.')}
+      if(a==='ok'){S.roomSt[no]='kotor';commit();dlg.close();toast('Kamar '+no+' selesai diperbaiki, masuk daftar housekeeping untuk dibersihkan.')}})});
+}
+function resDialog(){
+  openDlg('Reservasi baru',`<form class="form" id="resF" novalidate>
+    <label for="rN">Nama tamu</label><input id="rN" required autocomplete="off" autofocus placeholder="Nama sesuai KTP">
+    <label for="rH">No HP / WA</label><input id="rH" type="tel" inputmode="tel" placeholder="08xx-xxxx-xxxx">
+    <div class="grid2"><div><label for="rI">Tanggal datang</label><input id="rI" type="date" min="${TK}" value="${TK}"></div>
+    <div><label for="rO">Tanggal pulang</label><input id="rO" type="date" min="${addK(TK,1)}" value="${addK(TK,1)}"></div></div>
+    <label for="rR">Kamar</label><select id="rR"></select><p class="hint" id="rInfo"></p>
+    <label for="rD">DP / uang muka (Rp)</label><input id="rD" inputmode="numeric" placeholder="0" autocomplete="off">
+    <p class="err" id="rE" role="alert"></p>
+    <button class="btn block" style="margin-top:12px">Simpan reservasi</button></form>`,b=>{
+    const I=$('#rI'),O=$('#rO'),Rs=$('#rR');bindRp($('#rD'));
+    const fill=()=>{if(O.value<=I.value)O.value=addK(I.value,1);O.min=addK(I.value,1);
+      const fr=ROOMS.filter(r=>isFree(r.no,I.value,O.value)&&!(I.value===TK&&S.roomSt[r.no]==='perbaikan'));
+      const notReady=r=>I.value===TK&&S.roomSt[r.no]!=='siap';fr.sort((x,y)=>notReady(x)-notReady(y));
+      Rs.innerHTML=fr.length?fr.map(r=>`<option value="${r.no}">${r.no} · ${r.tipe} · ${rp(r.harga)}/malam${notReady(r)?' · masih '+ST[S.roomSt[r.no]].l.toLowerCase():''}</option>`).join(''):'<option value="">Tidak ada kamar kosong di tanggal ini</option>';info()};
+    const info=()=>{const r=room(Rs.value);$('#rInfo').textContent=r?`${malam(I.value,O.value)} malam × ${rp(r.harga)} = ${rp(malam(I.value,O.value)*r.harga)}`:''};
+    I.onchange=fill;O.onchange=fill;Rs.onchange=info;fill();
+    $('#resF').onsubmit=e=>{e.preventDefault();const n=$('#rN').value.trim();
+      if(!n){$('#rE').textContent='Isi nama tamu dulu.';$('#rN').focus();return}
+      if(!Rs.value){$('#rE').textContent='Pilih tanggal lain, semua kamar penuh.';return}
+      const dp=numOf($('#rD').value);
+      const r={id:S.nid++,nama:n,hp:$('#rH').value.trim()||'—',ktp:'—',tamu:1,room:Rs.value,in:I.value,out:O.value,dp,status:'dipesan'};
+      S.res.push(r);if(dp)S.pays.push({d:TK,src:'kamar',amt:dp,ket:'DP '+r.room+' · '+n,cara:'Transfer'});
+      commit();dlg.close();toast(`Reservasi disimpan: ${n}, kamar ${r.room}, ${tgl(r.in)}–${tgl(r.out)}.`)};
+  });
+}
+
+/* ---------- Check-in / Check-out ---------- */
+function renderCekin(){
+  const arr=S.res.filter(r=>r.status==='dipesan'&&r.in===TK);
+  const inh=S.res.filter(r=>r.status==='menginap').sort((a,b)=>a.room.localeCompare(b.room));
+  $('#t-cekin').innerHTML=`<div class="stack">
+    ${headHTML('cekin','Check-in / Check-out','Registrasi tamu, kartu kunci, dan tagihan','s-hotel')}
+    <div class="cols">
+      <div class="card"><h2>Akan check-in hari ini</h2>
+        ${arr.map(r=>`<div class="item"><div class="grow"><b>${esc(r.nama)}</b><span class="small muted">Kamar ${roomLabel(r.room)} · s/d ${tgl(r.out)}</span><span>${srcTag(r)} ${payTag(r)}</span>${S.roomSt[r.room]!=='siap'?`<span class="small" style="color:var(--bad);font-weight:700;display:block">Kamar belum siap (${ST[S.roomSt[r.room]].l.toLowerCase()})</span>`:''}</div><button class="btn sm" data-in="${r.id}">Check-in</button></div>`).join('')||'<p class="empty">Semua tamu hari ini sudah check-in.</p>'}
+        <p class="hint" style="margin-top:8px">Tamu datang langsung tanpa pesan? Buat reservasi dengan tanggal hari ini, lalu check-in di sini.</p>
+        <button class="btn sec block" style="margin-top:8px" id="walkin">+ Tamu datang langsung</button>
+      </div>
+      <div class="card"><h2>Sedang menginap</h2>
+        ${inh.map(r=>{const f=folio(r);return `<div class="item" style="flex-wrap:wrap"><div class="grow" style="min-width:60%"><b>${r.room} · ${esc(r.nama)}</b><span class="small muted">${tgl(r.in)}–${tgl(r.out)} · tagihan sementara ${rp(f.sisa)}${f.cs.length?` · <span class="tag cafe">${f.cs.length} pesanan cafe</span>`:''}</span>${r.out===TK?'<span class="tag wait">Pulang hari ini</span>':''}</div>
+          <div class="row"><button class="btn sec sm" data-key="${r.id}">Kartu kunci</button><button class="btn sm" data-out="${r.id}">Check-out</button></div></div>`}).join('')||'<p class="empty">Belum ada tamu menginap.</p>'}
+      </div>
+    </div>
+    <div class="card"><h2>Catatan kartu kunci</h2><p class="sub-h">Siapa petugas yang membuat kartu, untuk kamar berapa, jam berapa.</p>
+      ${S.kunci.slice().reverse().slice(0,12).map(k=>`<div class="item"><span class="ico s-brand" style="width:38px;height:38px">${svg('cekin')}</span><div class="grow"><b>Kamar ${k.room} · ${k.jenis}${k.jml>1?' ('+k.jml+' kartu)':''}</b><span class="small muted">Dibuat oleh <b style="display:inline">${esc(k.petugas)}</b> · ${tgl(k.d)} ${k.jam} · tamu ${esc(k.tamu)}</span></div></div>`).join('')}
+      <p class="hint" style="margin-top:8px">Di demo ini catatan dibuat saat petugas menekan tombol. Integrasi langsung ke mesin kunci dicek setelah merek mesin kuncinya diketahui.</p>
+    </div></div>`;
+  $$('#t-cekin [data-in]').forEach(b=>b.onclick=()=>checkinDialog(S.res.find(r=>r.id==b.dataset.in)));
+  $$('#t-cekin [data-key]').forEach(b=>b.onclick=()=>keyDialog(S.res.find(r=>r.id==b.dataset.key)));
+  $$('#t-cekin [data-out]').forEach(b=>b.onclick=()=>checkoutDialog(S.res.find(r=>r.id==b.dataset.out)));
+  $('#walkin').onclick=()=>resDialog();
+}
+function checkinDialog(r){
+  const rs=S.roomSt[r.room];
+  if(rs!=='siap'){openDlg('Kamar '+r.room+' belum siap',`<p>Kamar ${r.room} masih <b>${ST[rs].l.toLowerCase()}</b>. Minta housekeeping menyelesaikannya dulu, lalu check-in lagi.</p><div class="row" style="margin-top:16px"><button class="btn" onclick="dlg.close()">Mengerti</button></div>`);return}
+  openDlg('Check-in · Kamar '+r.room,`<form class="form" id="ciF" novalidate>
+    <p class="small muted">${roomLabel(r.room)} · ${tgl(r.in)}–${tgl(r.out)} (${malam(r.in,r.out)} malam) · ${r.dp?'DP '+rp(r.dp):'belum DP'}</p>
+    <label for="cN">Nama tamu</label><input id="cN" value="${esc(r.nama)}" required>
+    <label for="cK">No KTP</label><input id="cK" inputmode="numeric" maxlength="16" placeholder="16 angka" autocomplete="off" autofocus>
+    <p class="hint">Nomor KTP disimpan tersamar, contoh: 1171••••••••0001.</p>
+    <div class="grid2"><div><label for="cH">No HP / WA</label><input id="cH" type="tel" value="${r.hp==='—'?'':esc(r.hp)}" placeholder="08xx"></div>
+    <div><label for="cT">Jumlah tamu</label><input id="cT" type="number" min="1" max="8" value="${r.tamu||1}"></div></div>
+    <p class="err" id="cE" role="alert"></p>
+    <button class="btn block" style="margin-top:12px">Simpan & check-in</button></form>`,()=>{
+    $('#ciF').onsubmit=e=>{e.preventDefault();const k=$('#cK').value.replace(/\D/g,'');
+      if(!$('#cN').value.trim()){$('#cE').textContent='Isi nama tamu.';return}
+      if(k.length<16){$('#cE').textContent='No KTP harus 16 angka (untuk demo boleh angka contoh, mis. 1171000000000001).';$('#cK').focus();return}
+      Object.assign(r,{nama:$('#cN').value.trim(),ktp:maskKtp(k),hp:$('#cH').value.trim()||r.hp,tamu:+$('#cT').value||1,status:'menginap',ciJam:jamNow(),ciBy:ROLE[S.role].petugas});
+      commit();
+      openDlg('Check-in berhasil',`<p><b>${esc(r.nama)}</b> sudah check-in di kamar <b>${r.room}</b>.</p><p class="small muted" style="margin-top:4px">KTP ${r.ktp} · ${r.tamu} orang · dicatat oleh ${esc(r.ciBy)} jam ${r.ciJam}</p>
+        <p style="margin-top:14px">Sekarang buat kartu kunci untuk tamu ini.</p><div class="row" style="margin-top:12px"><button class="btn" id="goKey" autofocus>Buat kartu kunci</button><button class="btn sec" onclick="dlg.close()">Nanti</button></div>`,()=>{$('#goKey').onclick=()=>keyDialog(r)})};
+  });
+}
+function keyDialog(r){
+  openDlg('Buat kartu kunci · Kamar '+r.room,`<form class="form" id="kF">
+    <p>Tamu: <b>${esc(r.nama)}</b> · s/d ${tgl(r.out)}</p>
+    <label for="kJ">Jenis</label><select id="kJ"><option>Kartu baru</option><option>Kartu tambahan</option><option>Ganti kartu hilang/rusak</option></select>
+    <label for="kQ">Jumlah kartu</label><select id="kQ"><option>1</option><option>2</option><option>3</option></select>
+    <p class="hint">Petugas yang tercatat: <b>${esc(ROLE[S.role].petugas)}</b> (dari akun yang sedang masuk).</p>
+    <button class="btn block" style="margin-top:14px" autofocus>Buat kartu & catat</button>
+    <p class="hint" style="margin-top:10px">Integrasi langsung ke mesin kunci dicek setelah merek mesin kuncinya diketahui. Untuk sekarang sistem mencatat siapa, kapan, dan kamar berapa.</p></form>`,()=>{
+    $('#kF').onsubmit=e=>{e.preventDefault();const k={d:TK,jam:jamNow(),petugas:ROLE[S.role].petugas,room:r.room,tamu:r.nama,jenis:$('#kJ').value,jml:+$('#kQ').value};
+      S.kunci.push(k);commit();dlg.close();toast(`Kartu kunci kamar ${k.room} dicatat: ${k.petugas}, jam ${k.jam}.`)};
+  });
+}
+function checkoutDialog(r){
+  const f=folio(r),early=r.out>TK;
+  openDlg('Tagihan · Kamar '+r.room,`<p><b>${esc(r.nama)}</b> · ${roomLabel(r.room)}</p><p class="small muted">Masuk ${tgl(r.in)} · keluar ${tgl(TK)}${early?` (lebih cepat dari rencana ${tgl(r.out)})`:''}</p>
+    <table class="fol" style="margin-top:10px" id="folio"><tbody>
+      <tr><td>Sewa kamar ${f.n} malam × ${rp(f.h)}</td><td class="num">${rp(f.sewa)}</td></tr>
+      ${f.cs.map(c=>`<tr><td>${esc(c.ket.replace(/^Cafe: /,''))} <span class="src">Cafe</span><br><span class="small muted">${tgl(c.d)} ${c.jam}</span></td><td class="num">${rp(c.amt)}</td></tr>`).join('')}
+      ${r.dp?`<tr class="min"><td>Sudah dibayar (${payStatus(r)}${srcOf(r)==='Website'?' lewat website':''})</td><td class="num">− ${rp(r.dp)}</td></tr>`:''}
+      <tr class="tot"><td>Sisa yang dibayar</td><td class="num">${rp(f.sisa)}</td></tr></tbody></table>
+    <form id="coF"><p class="fl">Cara bayar</p>
+      <div class="seg" style="--n:3">${['Tunai','Transfer','QRIS'].map((c,i)=>`<label><input type="radio" name="cara" value="${c}" ${i===0?'checked':''}>${c}</label>`).join('')}</div>
+      <button class="btn good block" style="margin-top:16px" id="payBtn">Bayar ${rp(f.sisa)} & check-out</button></form>`,()=>{
+    $('#coF').onsubmit=e=>{e.preventDefault();const cara=$('[name=cara]:checked').value,jm=jamNow();
+      S.pays.push({d:TK,src:'kamar',amt:Math.max(0,f.sewa-r.dp),ket:'Pelunasan '+r.room+' · '+r.nama,cara});
+      if(f.cafe)S.pays.push({d:TK,src:'cafe',amt:f.cafe,ket:'Cafe ditagih ke kamar '+r.room,cara,via:'kamar',n:f.cs.length});
+      Object.assign(r,{status:'selesai',outActual:TK,coJam:jm,coCara:cara});S.roomSt[r.room]='kotor';commit();
+      openDlg('Struk pembayaran',`<div class="struk" id="struk"><p class="c"><b>HOTEL (nama contoh)</b><br><span class="small">Struk check-out · ${tgl(TK)} 2026 ${jm}</span></p><hr>
+        <p>Kamar ${r.room} · ${esc(r.nama)}<br><span class="small">${tgl(r.in)} – ${tgl(TK)}</span></p><hr>
+        <div class="ln"><span>Sewa ${f.n} malam</span><span class="num">${rp(f.sewa)}</span></div>
+        ${f.cs.map(c=>`<div class="ln"><span>${esc(c.ket)}</span><span class="num">${rp(c.amt)}</span></div>`).join('')}
+        ${r.dp?`<div class="ln"><span>DP</span><span class="num">− ${rp(r.dp)}</span></div>`:''}<hr>
+        <div class="ln"><b>Dibayar (${cara})</b><b class="num">${rp(f.sisa)}</b></div><hr><p class="c small">Terima kasih. Sampai jumpa lagi.</p></div>
+        <p class="small muted" style="margin-top:10px">Kamar ${r.room} sekarang berstatus <b>Kotor</b> dan masuk daftar housekeeping.</p>
+        <div class="row" style="margin-top:12px"><button class="btn sec" onclick="toast('Di versi asli, struk bisa dicetak atau dikirim ke WA tamu.')">Cetak / kirim WA</button><button class="btn" onclick="dlg.close()" autofocus>Selesai</button></div>`)};
+  });
+}
+
+/* ---------- Housekeeping ---------- */
+function renderHK(){
+  const list=ROOMS.filter(r=>['kotor','bersih','perbaikan'].includes(S.roomSt[r.no])&&!stayOf(r.no)).sort((a,b)=>(S.roomSt[a.no]==='perbaikan')-(S.roomSt[b.no]==='perbaikan'));
+  const arrNo=new Set(S.res.filter(r=>r.status==='dipesan'&&r.in===TK).map(r=>r.room));
+  $('#t-hk').innerHTML=`<div class="stack">
+    ${headHTML('hk','Housekeeping','Ubah status kamar setelah dibersihkan','s-hotel')}
+    <div class="cols"><div class="card"><h2>Kamar perlu dikerjakan</h2>
+      ${list.map(r=>{const s=S.roomSt[r.no],v=ST[s];return `<div class="item" style="flex-wrap:wrap"><span class="ico" style="background:${v.s};color:${v.t};font-weight:800">${r.no}</span><div class="grow"><b>Kamar ${r.no} · ${r.tipe}</b><span class="tag" style="background:${v.s};color:${v.t}">${v.l}</span>${arrNo.has(r.no)?' <span class="tag wait">Tamu datang hari ini</span>':''}</div>
+        ${s==='kotor'?`<button class="btn sm" data-hk="${r.no}" data-to="bersih">Mulai bersihkan</button>`:s==='bersih'?`<button class="btn good sm" data-hk="${r.no}" data-to="siap">Selesai, kamar siap</button>`:'<span class="small muted">Menunggu teknisi</span>'}</div>`}).join('')||'<p class="empty">Semua kamar sudah bersih dan siap.</p>'}
+    </div>
+    <div class="card"><h2>Riwayat hari ini</h2>${S.hkLog.filter(h=>h.d===TK).slice().reverse().map(h=>`<div class="item"><div class="grow"><b>Kamar ${h.room}: ${ST[h.ke].l}</b><span class="small muted">${esc(h.petugas)} · ${h.jam}</span></div></div>`).join('')||'<p class="empty">Belum ada.</p>'}</div></div></div>`;
+  $$('#t-hk [data-hk]').forEach(b=>b.onclick=()=>{const no=b.dataset.hk,to=b.dataset.to;S.roomSt[no]=to;S.hkLog.push({d:TK,jam:jamNow(),petugas:ROLE[S.role].petugas,room:no,ke:to});commit();
+    toast(to==='siap'?`Kamar ${no} siap dijual lagi.`:`Kamar ${no} sedang dibersihkan.`)});
+}
+
+/* ---------- Daftar tamu ---------- */
+let TF='semua',TQ='';
+function renderTamu(){
+  const lbl={menginap:['Sedang menginap','info'],dipesan:['Akan datang','wait'],selesai:['Sudah pulang','ok']};
+  const ord={menginap:0,dipesan:1,selesai:2};
+  const list=S.res.filter(r=>(TF==='semua'||r.status===TF)&&r.nama.toLowerCase().includes(TQ.toLowerCase())).sort((a,b)=>ord[a.status]-ord[b.status]||(a.status==='dipesan'?a.in.localeCompare(b.in):b.in.localeCompare(a.in)));
+  const n=s=>S.res.filter(r=>r.status===s).length;
+  $('#t-tamu').innerHTML=`<div class="stack">
+    ${headHTML('tamu','Daftar tamu',`${S.res.length} catatan tamu (contoh)`,'s-hotel')}
+    <div class="card"><label class="sr" for="tq">Cari nama tamu</label><input class="search" id="tq" type="search" placeholder="Cari nama tamu..." value="${esc(TQ)}">
+      <div class="chips" role="group" aria-label="Saring tamu">${[['semua','Semua'],['menginap','Menginap ('+n('menginap')+')'],['dipesan','Akan datang ('+n('dipesan')+')'],['selesai','Riwayat']].map(([v,l])=>`<button class="chip" data-tf="${v}" aria-pressed="${TF===v}">${l}</button>`).join('')}</div>
+      <div class="list" id="tl">${list.slice(0,60).map(r=>`<div class="item"><div class="grow"><b>${esc(r.nama)}</b><span class="small muted">Kamar ${r.room} · ${tgl(r.in)}–${tgl(r.status==='selesai'?r.outActual||r.out:r.out)} · ${r.tamu} orang · HP ${esc(r.hp)}${r.ktp&&r.ktp!=='—'?' · KTP '+r.ktp:''}</span></div><span style="text-align:right"><span class="tag ${lbl[r.status][1]}">${lbl[r.status][0]}</span>${srcOf(r)==='Website'?'<br>'+srcTag(r):''}</span></div>`).join('')||'<p class="empty">Tidak ada tamu dengan nama itu.</p>'}</div>
+      ${list.length>60?`<p class="hint">Menampilkan 60 dari ${list.length}.</p>`:''}
+    </div></div>`;
+  const q=$('#tq');q.oninput=()=>{TQ=q.value;renderTamu();const nq=$('#tq');nq.focus();nq.setSelectionRange(TQ.length,TQ.length)};
+  $$('#t-tamu [data-tf]').forEach(b=>b.onclick=()=>{TF=b.dataset.tf;renderTamu()});
+}
+
+/* ---------- Kasir cafe ---------- */
+let CART={};
+const cartItems=()=>Object.entries(CART).filter(([,q])=>q>0).map(([n,q])=>{const m=MENU.find(x=>x[0]===n);return[n,q,m[1]]});
+function renderCafe(){
+  const it=cartItems(),total=sum(it,x=>x[1]*x[2]);
+  const cats=[...new Set(MENU.map(m=>m[2]))];
+  $('#t-cafe').innerHTML=`<div class="stack">
+    ${headHTML('cafe','Kasir Cafe','Menu & harga contoh · bisa masuk tagihan kamar','s-cafe')}
+    <div class="cols wide"><div class="card"><h2>Menu</h2>${cats.map(c=>`<p class="menu-h">${c}</p><div class="menu">${MENU.filter(m=>m[2]===c).map(m=>`<button class="mi ${CART[m[0]]?'in':''}" data-add="${esc(m[0])}" aria-label="Tambah ${esc(m[0])}, ${rp(m[1])}${CART[m[0]]?', sudah '+CART[m[0]]:''}"><b>${m[0]}</b><span class="num">${rp(m[1])}</span>${CART[m[0]]?`<span class="q" aria-hidden="true">${CART[m[0]]}</span>`:''}</button>`).join('')}</div>`).join('')}</div>
+      <div class="stack"><div class="card" id="cart"><h2>Pesanan</h2>
+        ${it.length?it.map(([n,q,h])=>`<div class="ci"><span><b>${n}</b><br><span class="small muted num">${rp(h)}</span></span><span class="qty"><button data-dec="${esc(n)}" aria-label="Kurangi ${esc(n)}">−</button><span class="num">${q}</span><button data-add="${esc(n)}" aria-label="Tambah ${esc(n)}">+</button></span><b class="num" style="min-width:80px;text-align:right">${rp(q*h)}</b></div>`).join(''):'<p class="empty">Ketuk menu untuk menambah pesanan.</p>'}
+        <div class="total"><span>Total</span><span class="num">${rp(total)}</span></div>
+        <button class="btn cafe block" id="payCafe" ${it.length?'':'disabled'}>Bayar</button>
+        ${it.length?'<button class="btn sec block" style="margin-top:8px" id="clrCart">Kosongkan</button>':''}</div>
+      <div class="card"><h2>Pesanan hari ini</h2>${S.cafe.filter(c=>c.d===TK).slice().reverse().map(saleItem).join('')}
+        <p class="small" style="margin-top:8px"><b>Total hari ini: ${rp(sum(S.cafe.filter(c=>c.d===TK),c=>c.total))}</b></p></div></div></div></div>`;
+  $$('#t-cafe [data-add]').forEach(b=>b.onclick=()=>{CART[b.dataset.add]=(CART[b.dataset.add]||0)+1;renderCafe();const nb=$(`#t-cafe [data-add="${CSS.escape(b.dataset.add)}"]${b.classList.contains('mi')?'.mi':':not(.mi)'}`);nb&&nb.focus()});
+  $$('#t-cafe [data-dec]').forEach(b=>b.onclick=()=>{CART[b.dataset.dec]--;renderCafe();const nb=$(`#t-cafe [data-dec="${CSS.escape(b.dataset.dec)}"]`);(nb||$('#payCafe')).focus()});
+  const cl=$('#clrCart');if(cl)cl.onclick=()=>{CART={};renderCafe()};
+  $('#payCafe').onclick=()=>payCafeDialog();
+  updateCartbar();
+}
+function updateCartbar(){const it=cartItems(),bar=$('#cartbar');const show=TAB==='cafe'&&it.length>0;bar.classList.toggle('show',show);
+  if(show)bar.textContent=`Lihat pesanan · ${sum(it,x=>x[1])} item · ${rp(sum(it,x=>x[1]*x[2]))}`}
+$('#cartbar').onclick=()=>{$('#cart').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#payCafe').focus({preventScroll:true}),400)};
+function payCafeDialog(){
+  const it=cartItems(),total=sum(it,x=>x[1]*x[2]);
+  const inh=S.res.filter(r=>r.status==='menginap').sort((a,b)=>a.room.localeCompare(b.room));
+  openDlg('Bayar pesanan cafe',`<p class="total" style="margin-top:6px"><span>Total</span><span class="num">${rp(total)}</span></p>
+    <form id="pcF"><p class="fl">Cara bayar</p>
+    <div class="seg" style="--n:3"><label><input type="radio" name="pc" value="Tunai" checked>Tunai</label><label><input type="radio" name="pc" value="QRIS">QRIS</label><label><input type="radio" name="pc" value="Kamar" ${inh.length?'':'disabled'}>Tagihan kamar</label></div>
+    <div id="pcT"><label class="fl" for="uang">Uang diterima (Rp)</label><input class="inp" id="uang" inputmode="numeric" placeholder="${total.toLocaleString('id-ID')}" autocomplete="off"><p class="hint" id="kemb">Kembalian: Rp 0</p></div>
+    <div id="pcQ" hidden><div class="qr" role="img" aria-label="Contoh kode QRIS"></div><p class="hint" style="text-align:center">Kode QRIS contoh. Tunggu tamu scan, lalu tekan tombol di bawah.</p></div>
+    <div id="pcK" hidden><label class="fl" for="kmr">Masukkan ke tagihan kamar</label><select class="inp" id="kmr">${inh.map(r=>`<option value="${r.id}">Kamar ${r.room} · ${esc(r.nama)}</option>`).join('')}</select><p class="hint">Pesanan akan muncul di tagihan kamar ini dan dibayar saat check-out.</p></div>
+    <p class="err" id="pcE" role="alert"></p>
+    <button class="btn cafe block" style="margin-top:14px" id="pcBtn">Terima pembayaran</button></form>`,()=>{
+    const u=$('#uang');bindRp(u);
+    const upd=()=>{const c=$('[name=pc]:checked').value;$('#pcT').hidden=c!=='Tunai';$('#pcQ').hidden=c!=='QRIS';$('#pcK').hidden=c!=='Kamar';
+      $('#pcBtn').textContent=c==='Kamar'?'Masukkan ke tagihan kamar':c==='QRIS'?'Sudah dibayar lewat QRIS':'Terima pembayaran';$('#pcE').textContent=''};
+    $$('[name=pc]').forEach(x=>x.onchange=upd);
+    u.oninput=()=>{const v=numOf(u.value);$('#kemb').textContent='Kembalian: '+rp(Math.max(0,v-total))};
+    $('#pcF').onsubmit=e=>{e.preventDefault();const c=$('[name=pc]:checked').value,jm=jamNow();
+      if(c==='Tunai'&&u.value&&numOf(u.value)<total){$('#pcE').textContent='Uang diterima kurang dari total.';return}
+      const sale={d:TK,jam:jm,items:it,total,cara:c};let res=null;
+      if(c==='Kamar'){res=S.res.find(r=>r.id==$('#kmr').value);sale.room=res.room;S.charges.push({resId:res.id,d:TK,jam:jm,ket:'Cafe: '+it.map(x=>x[0]+' ×'+x[1]).join(', '),amt:total})}
+      else S.pays.push({d:TK,src:'cafe',amt:total,ket:'Cafe '+jm,cara:c});
+      S.cafe.push(sale);CART={};commit();
+      const ubay=c==='Tunai'&&u.value?numOf(u.value):0;
+      openDlg(c==='Kamar'?'Masuk tagihan kamar':'Struk cafe',`<div class="struk"><p class="c"><b>CAFE HOTEL (nama contoh)</b><br><span class="small">${tgl(TK)} 2026 ${jm} · kasir ${esc(ROLE[S.role].petugas)}</span></p><hr>
+        ${it.map(x=>`<div class="ln"><span>${x[0]} ×${x[1]}</span><span class="num">${rp(x[1]*x[2])}</span></div>`).join('')}<hr>
+        <div class="ln"><b>Total</b><b class="num">${rp(total)}</b></div>
+        ${c==='Kamar'?`<div class="ln"><span>Ditagihkan ke</span><span>Kamar ${res.room}</span></div>`:`<div class="ln"><span>Bayar</span><span>${c}</span></div>`}
+        ${ubay?`<div class="ln"><span>Uang diterima</span><span class="num">${rp(ubay)}</span></div><div class="ln"><span>Kembalian</span><span class="num">${rp(ubay-total)}</span></div>`:''}</div>
+        ${c==='Kamar'?`<p class="small muted" style="margin-top:10px">Tamu ${esc(res.nama)} tanda tangan di nota. Pesanan ini sudah masuk tagihan kamar ${res.room}.</p>`:''}
+        <div class="row" style="margin-top:12px"><button class="btn cafe" onclick="dlg.close()" autofocus>Pesanan baru</button></div>`)};
+  });
+}
+
+/* ---------- Pembelian ---------- */
+function renderBeli(){
+  const m=S.beli.filter(b=>b.d>=BULAN0&&b.d<=TK).sort((a,b)=>b.d.localeCompare(a.d));
+  const tot=u=>sum(m.filter(b=>!u||b.usaha===u),b=>b.harga);
+  $('#t-beli').innerHTML=`<div class="stack">
+    ${headHTML('beli','Pembelian','Catat belanja bahan & keperluan hotel/cafe','s-brand')}
+    <div class="stats"><div class="stat"><div class="k">Total belanja Nov</div><div class="v num">${rp(tot())}</div></div><div class="stat"><div class="k">Cafe</div><div class="v num">${rp(tot('Cafe'))}</div></div><div class="stat"><div class="k">Hotel</div><div class="v num">${rp(tot('Hotel'))}</div></div></div>
+    <div class="cols"><form class="card form" id="bF" novalidate><h2>Catat belanja</h2>
+      <div class="grid2"><div><label for="bD">Tanggal</label><input id="bD" type="date" value="${TK}" max="${TK}"></div><div><label for="bU">Untuk</label><select id="bU"><option>Cafe</option><option>Hotel</option></select></div></div>
+      <label for="bB">Barang</label><input id="bB" placeholder="Contoh: Gula pasir" autocomplete="off">
+      <div class="grid2"><div><label for="bJ">Jumlah</label><input id="bJ" placeholder="10 kg" autocomplete="off"></div><div><label for="bH">Harga total (Rp)</label><input id="bH" inputmode="numeric" placeholder="185.000" autocomplete="off"></div></div>
+      <p class="err" id="bE" role="alert"></p><button class="btn block" style="margin-top:12px">Simpan belanja</button></form>
+    <div class="card"><h2>Belanja bulan ini</h2>${m.map(b=>`<div class="item"><div class="grow"><b>${esc(b.barang)}</b><span class="small muted">${tgl(b.d)} · ${b.usaha} · ${esc(b.jml)}</span></div><b class="num" style="color:var(--bad)">${rp(b.harga)}</b></div>`).join('')}</div></div></div>`;
+  bindRp($('#bH'));
+  $('#bF').onsubmit=e=>{e.preventDefault();const h=numOf($('#bH').value),br=$('#bB').value.trim();
+    if(!br||!h){$('#bE').textContent='Isi nama barang dan harganya.';return}
+    S.beli.push({d:$('#bD').value||TK,usaha:$('#bU').value,barang:br,jml:$('#bJ').value.trim()||'—',harga:h});commit();toast(`Belanja disimpan: ${br}, ${rp(h)}.`)};
+}
+
+/* ---------- Gaji & Kasbon ---------- */
+const kasbonOf=s=>sum(s.kasbon.filter(k=>!k.lunas),k=>k.amt);
+function renderGaji(){
+  $('#t-gaji').innerHTML=`<div class="stack">
+    ${headHTML('gaji','Gaji & Kasbon','Karyawan hotel & cafe (nama dan gaji contoh)','s-brand')}
+    <div class="stats"><div class="stat"><div class="k">Karyawan</div><div class="v num">${S.staff.length} orang</div></div><div class="stat"><div class="k">Total gaji pokok</div><div class="v num">${rp(sum(S.staff,s=>s.gaji))}</div></div><div class="stat"><div class="k">Kasbon berjalan</div><div class="v num" style="color:#92400E">${rp(sum(S.staff,kasbonOf))}</div></div></div>
+    <button class="btn block" id="hitung" ${S.gajiPaid?'disabled':''}>${S.gajiPaid?'Gaji November sudah ditandai dibayar':'Hitung gaji bulan ini'}</button>
+    <div class="cols"><div class="card"><h2>Karyawan</h2>${S.staff.map(s=>`<div class="item" style="align-items:flex-start"><div class="grow"><b>${esc(s.nama)}</b><span class="small muted">${s.jab} · gaji pokok ${rp(s.gaji)}</span>
+        ${s.kasbon.filter(k=>!k.lunas).map(k=>`<span class="small" style="display:block;color:#92400E">Kasbon ${tgl(k.d)}: ${rp(k.amt)} · ${esc(k.ket)}</span>`).join('')}</div>
+        <span class="tag ${kasbonOf(s)?'wait':'ok'}">${kasbonOf(s)?'Kasbon '+rp(kasbonOf(s)):'Tanpa kasbon'}</span></div>`).join('')}</div>
+      <form class="card form" id="kbF" novalidate><h2>Catat kasbon baru</h2>
+        <label for="kbS">Karyawan</label><select id="kbS">${S.staff.map(s=>`<option value="${s.id}">${esc(s.nama)} · ${s.jab}</option>`).join('')}</select>
+        <label for="kbA">Jumlah (Rp)</label><input id="kbA" inputmode="numeric" placeholder="200.000" autocomplete="off">
+        <label for="kbK">Keperluan</label><input id="kbK" placeholder="Contoh: berobat" autocomplete="off">
+        <p class="hint">Kasbon otomatis dipotong dari gaji bulan ini.</p><p class="err" id="kbE" role="alert"></p>
+        <button class="btn block" style="margin-top:12px">Simpan kasbon</button></form></div></div>`;
+  bindRp($('#kbA'));
+  $('#kbF').onsubmit=e=>{e.preventDefault();const s=S.staff.find(x=>x.id==$('#kbS').value),a=numOf($('#kbA').value);
+    if(!a){$('#kbE').textContent='Isi jumlah kasbon.';return}
+    if(kasbonOf(s)+a>s.gaji){$('#kbE').textContent='Total kasbon melebihi gaji pokok '+s.nama+'.';return}
+    s.kasbon.push({d:TK,amt:a,ket:$('#kbK').value.trim()||'—',lunas:false});commit();toast(`Kasbon ${s.nama} ${rp(a)} dicatat.`)};
+  const h=$('#hitung');h.onclick=()=>{
+    const slip=s=>`<div class="struk" style="margin-top:10px"><div class="ln"><b>${esc(s.nama)}</b><span class="small">${s.jab}</span></div><hr>
+      <div class="ln"><span>Gaji pokok</span><span class="num">${rp(s.gaji)}</span></div><div class="ln"><span>Potongan kasbon</span><span class="num">− ${rp(kasbonOf(s))}</span></div><hr>
+      <div class="ln"><b>Diterima</b><b class="num">${rp(s.gaji-kasbonOf(s))}</b></div></div>`;
+    openDlg('Slip gaji November 2026',`<p class="small muted">Gaji pokok − kasbon = uang yang diterima karyawan. (Contoh; lembur/bonus/potongan lain bisa ditambah sesuai aturan usaha.)</p>
+      ${S.staff.map(slip).join('')}
+      <p class="total"><span>Total dibayar</span><span class="num">${rp(sum(S.staff,s=>s.gaji-kasbonOf(s)))}</span></p>
+      <div class="row"><button class="btn sec" onclick="toast('Di versi asli, slip bisa dicetak atau dikirim ke WA karyawan.')">Cetak / kirim WA</button><button class="btn good" id="tandai">Tandai sudah dibayar</button></div>`,()=>{
+      $('#tandai').onclick=()=>{S.staff.forEach(s=>s.kasbon.forEach(k=>k.lunas=true));S.gajiPaid={d:TK,total:sum(S.staff,s=>s.gaji)};commit();dlg.close();toast('Gaji November ditandai dibayar, kasbon dianggap lunas.')}})};
+}
+
+/* ---------- Laporan ---------- */
+function renderLap(){
+  const P=S.pays.filter(p=>p.d>=BULAN0&&p.d<=TK);
+  const mk=sum(P.filter(p=>p.src==='kamar'),p=>p.amt),mc=sum(P.filter(p=>p.src==='cafe'),p=>p.amt);
+  const B=S.beli.filter(b=>b.d>=BULAN0&&b.d<=TK),bc=sum(B.filter(b=>b.usaha==='Cafe'),b=>b.harga),bh=sum(B.filter(b=>b.usaha==='Hotel'),b=>b.harga);
+  const gaji=sum(S.staff,s=>s.gaji);
+  const masuk=mk+mc,keluar=bc+bh+gaji;
+  let occ=0;const nights=28*ROOMS.length;
+  S.res.forEach(r=>{if(r.status==='batal'||r.status==='dipesan')return;const a=r.in<BULAN0?BULAN0:r.in;const e=r.status==='menginap'?addK(TK,1):(r.outActual||r.out);const b=e>addK(TK,1)?addK(TK,1):e;if(b>a)occ+=malam(a,b)});
+  const pct=Math.round(occ/nights*100);
+  const byType=['Standar','Deluxe','Keluarga'].map(t=>{const rs=ROOMS.filter(r=>r.tipe===t).map(r=>r.no);let o=0;S.res.filter(r=>rs.includes(r.room)&&(r.status==='selesai'||r.status==='menginap')).forEach(r=>{const a=r.in<BULAN0?BULAN0:r.in;const e=r.status==='menginap'?addK(TK,1):(r.outActual||r.out);if(e>a)o+=malam(a,e)});return[t,Math.round(o/(28*rs.length)*100)]});
+  const bar=(l,v,max,c)=>`<div class="bar"><div class="lb"><span>${l}</span><b class="num">${rp(v)}</b></div><div class="track"><div class="fill" style="width:${max?v/max*100:0}%;background:${c}"></div></div></div>`;
+  const mx=Math.max(mk,mc,bc,bh,gaji);
+  $('#t-lap').innerHTML=`<div class="stack">
+    ${headHTML('lap','Laporan hotel','November 2026 (1–28 Nov) · angka contoh','s-brand')}
+    <div class="stats"><div class="stat"><div class="k">Uang masuk</div><div class="v num" style="color:var(--good)">${rp(masuk)}</div></div><div class="stat"><div class="k">Uang keluar</div><div class="v num" style="color:var(--bad)">${rp(keluar)}</div></div>
+      <div class="stat"><div class="k">Sisa uang</div><div class="v num">${rp(masuk-keluar)}</div></div><div class="stat"><div class="k">Hunian kamar</div><div class="v num">${pct}%</div><div class="x">${occ} dari ${nights} malam-kamar</div></div></div>
+    <div class="cols"><div class="card"><h2>Uang masuk & keluar</h2>
+      <p class="menu-h" style="color:var(--good)">Masuk</p>${bar('Sewa kamar',mk,mx,'var(--hotel)')}${bar('Cafe',mc,mx,'var(--cafe)')}
+      <p class="menu-h" style="color:var(--bad)">Keluar</p>${bar('Belanja cafe',bc,mx,'#F97066')}${bar('Belanja hotel',bh,mx,'#F97066')}${bar('Gaji karyawan'+(S.gajiPaid?'':' (perkiraan)'),gaji,mx,'#F97066')}</div>
+    <div class="card"><h2>Hunian per tipe kamar</h2>${byType.map(([t,p])=>`<div class="bar"><div class="lb"><span>${t}</span><b class="num">${p}%</b></div><div class="track"><div class="fill" style="width:${p}%;background:var(--brand)"></div></div></div>`).join('')}
+      <p class="hint" style="margin-top:12px">Uang masuk dihitung dari pembayaran yang sudah diterima (DP, pelunasan, penjualan cafe). Pesanan cafe yang masuk tagihan kamar baru dihitung saat tamu check-out.</p></div></div></div>`;
+}
+
+/* ---------- jalan ---------- */
+function renderAll(){$('#who').textContent=ROLE[S.role].sapa;$('#roleSel').value=S.role;renderNav();renderBeranda();renderKamar();renderCekin();renderHK();renderTamu();renderCafe();renderBeli();renderGaji();renderLap();go(TAB)}
+function commit(){save();const y=scrollY;renderAll();window.scrollTo({top:y})}
+$('#roleSel').onchange=e=>{S.role=e.target.value;save();renderAll();toast('Masuk sebagai '+e.target.selectedOptions[0].text+'. Menu disesuaikan dengan hak akses.')};
+$('#resetBtn').onclick=()=>{localStorage.removeItem(LS);location.reload()};
+addEventListener('resize',markNav);
+addEventListener('storage',e=>{if(e.key===LS){S=load();renderAll()}});
+addEventListener('pageshow',e=>{if(e.persisted){S=load();renderAll()}});
+renderAll();
+</script>
+</body>
+</html>
