@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D9488">
-<title>Hotel Contoh · Website contoh</title>
+<meta name="theme-color" content="#1E1B18">
+<title>Cempaka House Syariah · Website contoh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F7FB; --card:#fff; --ink:#141A2E; --muted:#5A6275; --line:#E3E7F0;
@@ -75,6 +75,14 @@ section.s{padding:40px 0 8px}
 .price small{font-weight:600;color:var(--muted);font-size:.82rem}
 
 .news{display:grid;gap:14px;margin-top:16px}
+.fas{margin:8px 0 0;padding-left:20px;columns:2;column-gap:20px;font-size:.92rem}
+.fas li{margin:2px 0;break-inside:avoid}
+.pk{display:grid;gap:14px;margin-top:16px}
+.bonus{margin:4px 0 0;padding-left:18px;font-size:.86rem}
+.bn-ok{background:var(--good-soft);color:#166534;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.9rem}
+@media (max-width:420px){.fas{columns:1}}
+@media (min-width:760px){.pk{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.pk{grid-template-columns:repeat(3,1fr)}}
 .news article{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(20,26,46,.05),0 6px 18px rgba(20,26,46,.06)}
 .news .tg{display:inline-block;font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand-dark)}
 .news h3{margin:8px 0 6px;font-size:1.08rem}
@@ -132,21 +140,82 @@ footer b{color:#fff}
   .book2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== Tema brand Cempaka House Syariah ===== */
+:root{--bg:#FAF7F1;--card:#FFFDF9;--panel:#F1EBE0;--ink:#1E1B18;--muted:#6B5F52;--line:#E4DACA;
+  --char:#1E1B18;--gold:#C9A044;--gold-l:#E2C27A;--gold-d:#9C7A2E;--gold-t:#6E5420;--wood:#8B6A4E;--red:#B5122B;
+  --brand:#1E1B18;--brand-dark:#5C4512;--brand-soft:#F1EBE0;--hotel:#1E1B18;--hotel-dark:#141210;--hotel-soft:#F1EBE0;--hotel-text:#5C4512;
+  --good:#2F7D4F;--good-soft:#E6F2EA;--bad:#B5122B;--serif:"Cormorant Garamond",Georgia,serif;--display:"Cinzel",Georgia,serif}
+:focus-visible{outline:3px solid var(--gold-d)}
+.bar :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:var(--gold-l)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:.005em;font-variant-numeric:lining-nums}
+.s h2{font-size:clamp(1.7rem,6vw,2.2rem)}
+.type h3,.news h3{font-size:1.3rem}
+.demo{background:#F3E3B5;color:#4A3812;border-bottom:1px solid var(--gold)}
+.demo a{color:#4A3812}
+.bar{background:rgba(30,27,24,.96);border-bottom:1px solid #3A332B}
+.logo{color:#FFF8EA;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.04em}
+.logo .hn-c{color:var(--gold-l)}
+.bar nav a{color:#DCD0BC}
+.bar nav a:hover{color:var(--gold-l)}
+.btn{background:var(--char);color:#F3E3B5;border:1px solid var(--char)}
+.btn:hover{background:#2C2722}
+.bar .btn,.hero .btn{background:var(--gold);color:var(--char);border-color:var(--gold)}
+.bar .btn:hover{background:var(--gold-l)}
+.btn.ghost{background:var(--panel);color:var(--brand-dark);border-color:var(--line)}
+.btn.dark{background:var(--gold);color:var(--char);border-color:var(--gold)}
+.btn:disabled{background:#D9D1C4;color:#5E554A;border-color:#D9D1C4}
+.hero{background:var(--char);padding:48px 0 130px;min-height:440px;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,18,16,.55) 0%,rgba(20,18,16,.72) 55%,rgba(20,18,16,.92) 100%)}
+.hero .hlogo{height:84px;display:block;margin-bottom:10px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.hero .eyebrow{font-family:var(--display);color:var(--gold-l);letter-spacing:.18em;font-size:.8rem;font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,9vw,3.6rem);color:#FFF8EA;margin-top:6px;letter-spacing:0}
+.hero p.lead{color:#EDE3D0;opacity:1}
+.hero .pills span{background:rgba(201,160,68,.16);border:1px solid rgba(226,194,122,.45);color:#F6EAD0}
+.hero .ph{background:rgba(0,0,0,.45)}
+.search{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 14px 40px rgba(30,27,24,.16)}
+.f input,.f select,.f textarea{background:#FFFDF9;border-color:var(--line)}
+.f input:focus,.f select:focus{border-color:var(--gold-d)}
+.type,.news article,.rev,.card,.room,.score{background:var(--card);border:1px solid #ECE3D4;box-shadow:0 1px 2px rgba(30,27,24,.04),0 8px 22px rgba(30,27,24,.05)}
+.type .img{background:linear-gradient(160deg,#2A2520,#141210)!important;color:var(--gold-l)}
+.type .img::after{content:"";position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C9A044' stroke-width='1'%3E%3Cpath d='M24 6 L42 24 L24 42 L6 24Z'/%3E%3Crect x='11.5' y='11.5' width='25' height='25'/%3E%3C/g%3E%3C/svg%3E")}
+.type .img span{background:rgba(0,0,0,.5);color:#F3EADB;z-index:1}
+.type .img svg{position:relative;z-index:1}
+.price{color:var(--ink)}
+.pkc{border-top:3px solid var(--gold)}
+.news .tg{background:var(--panel);color:var(--brand-dark)}
+.stars{color:#9C7A2E}
+.score b{font-family:var(--serif)}
+footer{background:var(--char);color:#D9CDB8;border-top:2px solid var(--gold)}
+footer b{color:var(--gold-l)}
+.steps span.on{color:var(--gold-t);border-color:var(--gold)}
+.sum{background:var(--panel);color:var(--brand-dark)}
+.sum button{background:var(--card);color:var(--brand-dark);min-height:44px}
+.room .no{background:var(--panel);color:var(--gold-t)}
+.seg label:has(input:checked){border-color:var(--gold-d);background:#FBF4E2}
+.seg input{accent-color:var(--gold-d)}
+.badge.ok{background:var(--good-soft);color:#1F5E39}
+.kode{color:var(--gold-t);font-family:var(--display)}
+.ok-ic{background:var(--gold);color:var(--char)}
+.bn-ok{background:#FBF4E2;color:#5C4512;border:1px solid #E8D7A8}
+.sim{background:#F6EDD6;color:#4A3A14}
+.toast{background:var(--char);color:#F3E3B5;border:1px solid var(--gold)}
+.fas li::marker,.bonus li::marker{color:var(--gold-d)}
 </style>
 </head>
 <body>
 <p class="demo">Contoh website (data fiktif). Booking di sini tersambung ke <a href="hotel.html">Sistem Hotel</a> demo · <a href="index.html">Pilih sistem</a></p>
 <header class="bar"><div class="wrap">
-  <button class="logo" id="home" type="button"><i aria-hidden="true">HC</i>Hotel Contoh</button>
-  <nav aria-label="Menu website"><a href="#kamar">Kamar</a><a href="#berita">Berita</a><a href="#ulasan">Ulasan</a></nav>
+  <button class="logo" id="home" type="button"><img src="logo-lotus.png" alt="" style="height:34px"><span class="hn-c">Cempaka House Syariah</span></button>
+  <nav aria-label="Menu website"><a href="#kamar">Kamar</a><a href="#acara">Acara & catering</a><a href="#berita">Berita</a><a href="#ulasan">Ulasan</a></nav>
   <button class="btn" type="button" id="topBook">Pesan kamar</button>
 </div></header>
 
 <main id="view"></main>
 
 <footer><div class="wrap">
-  <p><b>Hotel Contoh</b> · hotel dengan cafe di dalamnya</p>
-  <p style="margin-top:6px">[Alamat hotel] · WA [nomor hotel] · (semua placeholder, diisi data asli nanti)</p>
+  <p><b class="hn-c">Cempaka House Syariah</b> · hotel dengan cafe, meeting room & catering · Check-in 14.00 WIB, check-out 12.00 WIB</p>
+  <p style="margin-top:6px">Jl. Arifin Ahmad No. 58, Pekanbaru, Riau · WA 0811-7545-700</p>
   <p style="margin-top:12px;opacity:.75">Website contoh untuk presentasi. Nama, harga, foto, berita, dan ulasan masih contoh.</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -154,12 +223,14 @@ footer b{color:#fff}
 <script src="hotel-data.js"></script>
 <script>
 let tt;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),3400)}
-const KAP={Standar:2,Deluxe:2,Keluarga:4};
-const TIPE=[['Standar','Kamar nyaman untuk 1–2 orang, cocok untuk perjalanan kerja.','#0D9488,#0B6F67'],['Deluxe','Lebih luas, untuk istirahat lebih santai.','#2B47D6,#1C2F9E'],['Keluarga','Untuk keluarga sampai 4 orang.','#7C3AED,#5B21B6']];
+const TIPE=[['Superior',['SPR','SPR TW'],'Nyaman dan terjangkau.','Tersedia versi Twin (2 tempat tidur).','#0D9488,#0B6F67'],['Deluxe',['DLX','DLX TW'],'Lebih luas, lebih nyaman.','Tersedia versi Twin (2 tempat tidur).','#2B47D6,#1C2F9E'],
+ ['Grand Deluxe',['G DLX'],'Lebih lega, lebih terang, lebih segar: jendela besar dengan pemandangan ke luar (cahaya alami). Cocok untuk perjalanan bisnis maupun liburan.','','#7C3AED,#5B21B6'],['Executive',['EXC'],'Eksklusif dan luas, dengan mini living room (area duduk terpisah). Cocok untuk tamu VIP, eksekutif, atau keluarga.','','#B45309,#7C2D12']];
+const FAS=['AC','Smart TV','Kamar mandi dalam, air panas','Handuk & perlengkapan mandi','2 botol air mineral','Sejadah','Tempat tidur bersih'];
 const bedSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 19V7M3 13h18v6M21 19v-4a3 3 0 0 0-3-3h-7v1M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>';
 const B={in:addK(TK,1),out:addK(TK,3),tamu:2,room:null,nama:'',hp:'',email:'',cat:'',plan:'Lunas',cara:'QRIS'};
 const nights=()=>malam(B.in,B.out);
-const minPrice=t=>Math.min(...ROOMS.filter(r=>r.tipe===t).map(r=>r.harga));
+const minPrice=codes=>Math.min(...ROOMS.filter(r=>codes.includes(r.code)).map(r=>r.harga));
+const rName=r=>`${r.tipe} (${r.code})`;
 const fullTgl=k=>{const d=parse(k);return ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]+', '+d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()};
 function show(html){$('#view').innerHTML=html;window.scrollTo({top:0})}
 
@@ -174,14 +245,16 @@ function bindSearch(){const I=$('#sI'),O=$('#sO');I.onchange=()=>{O.min=addK(I.v
   $('#sF').onsubmit=e=>{e.preventDefault();if(!I.value||!O.value||O.value<=I.value){$('#sE').textContent='Tanggal keluar harus setelah tanggal masuk.';return}
     Object.assign(B,{in:I.value,out:O.value,tamu:+$('#sT').value,room:null});pilihKamar()}}
 function beranda(){
-  show(`<section class="hero"><div class="wrap"><h1>Menginap nyaman, ngopi santai di cafe kami.</h1>
+  show(`<section class="hero"><picture><source type="image/webp" srcset="img/lobby_480.webp 480w, img/lobby_800.webp 800w" sizes="100vw"><img src="img/lobby_800.jpg" alt="" fetchpriority="high" width="800" height="450"></picture><div class="wrap"><img class="hlogo" src="logo-full.png" alt="${esc(HOTEL_NAME)}" width="101" height="84"><p class="eyebrow">BOUTIQUE HOTEL · PEKANBARU</p><h1>Menginap nyaman, ngopi santai di ${esc(CAFE_NAME)}.</h1>
     <p class="lead">Pesan kamar langsung di sini, bayar online, kamar langsung tercatat di hotel. Tidak perlu telepon dulu.</p>
-    <div class="pills"><span>Cafe di dalam hotel</span><span>Bayar QRIS / transfer</span><span>Konfirmasi instan</span></div></div><span class="ph">Area foto hotel (contoh)</span></section>
+    <div class="pills"><span>Check-in 14.00 WIB</span><span>Check-out 12.00 WIB</span><span>Cafe di dalam hotel</span><span>Meeting room & catering</span></div></div></section>
   <div class="wrap"><div class="search">${searchForm()}</div>
-  <section class="s" id="kamar"><h2>Pilihan kamar</h2><p class="sub">Harga contoh, per malam.</p>
-    <div class="types">${TIPE.map(([t,d,c])=>`<div class="type"><div class="img" style="background:linear-gradient(135deg,${c})">${bedSvg}<span>Foto kamar ${t} (contoh)</span></div>
-      <div class="bd"><h3>${t}</h3><p class="small muted">${d} Maks ${KAP[t]} orang.</p><p class="price num">${rp(minPrice(t))} <small>/ malam</small></p>
-      <button class="btn ghost block" style="margin-top:10px" data-t="${t}">Cek tanggal</button></div></div>`).join('')}</div></section>
+  <section class="s" id="kamar"><h2>Pilihan kamar</h2><p class="sub">Tarif publik per malam. Check-in 14.00 WIB, check-out 12.00 WIB.</p>
+    <div class="types">${TIPE.map(([t,codes,d,tw,c])=>`<div class="type"><div class="img" style="background:linear-gradient(135deg,${c})">${bedSvg}<span>Area foto kamar ${t} (contoh)</span></div>
+      <div class="bd"><h3>${t}</h3><p class="small muted">${d} ${tw}</p><p class="price num">${rp(minPrice(codes))} <small>/ malam</small></p>
+      <button class="btn ghost block" style="margin-top:10px" data-t="${t}">Cek tanggal</button></div></div>`).join('')}</div>
+    <div class="card" style="margin-top:14px"><b>Fasilitas semua tipe kamar</b><ul class="fas">${FAS.map(f=>`<li>${f}</li>`).join('')}</ul></div></section>
+  ${acaraSection()}
   <section class="s" id="berita"><h2>Berita & info</h2><p class="sub">Artikel contoh. Pemilik bisa menulis sendiri dari sistem.</p>
     <div class="news">
       <article><span class="tg">Promo (contoh)</span><h3>Menginap 3 malam, gratis sarapan di cafe</h3><p class="small muted">Contoh berita promo musim liburan akhir tahun. Isi dan syarat diisi pemilik hotel.</p><p class="small" style="margin-top:8px">20 Nov 2026</p></article>
@@ -199,22 +272,97 @@ function beranda(){
   bindSearch();
   $$('[data-t]').forEach(b=>b.onclick=()=>{$('#sI').focus();$('.search').scrollIntoView({behavior:'smooth',block:'center'})});
   $('#gRev').onclick=()=>toast('Di versi asli, tombol ini membuka halaman ulasan Google hotel.');
+  $$('[data-pk]').forEach(b=>b.onclick=()=>{E.pk=b.dataset.pk;pesanAcara()});
+}
+
+/* ---------- acara & catering ---------- */
+const E={pk:'WEDK',tgl:addK(TK,14),jam:'10:00',qty:150,nama:'',hp:'',acara:'',cat:'',cara:'QRIS'};
+function acaraSection(){return `<section class="s" id="acara"><h2>Acara & catering</h2><p class="sub">Akad, lamaran, intimate wedding, rapat, pelatihan, atau pesan catering untuk acara di luar hotel. Harga per pax/kotak.</p>
+  <div class="pk">${PAKET.map(p=>`<div class="type pkc"><div class="bd"><h3>${p.n}</h3><p class="price num">${p.mulai?'mulai ':''}${rp(p.h)} <small>/ ${p.u}</small></p><p class="small muted" style="margin-top:4px">${esc(p.isi)}${p.jam?'. Ruangan '+p.jam:''}.</p>
+    ${p.bonus.length?`<p class="small" style="margin-top:8px;font-weight:700">Bonus sesuai jumlah pax:</p><ul class="bonus">${p.bonus.slice().reverse().map(([m,b])=>`<li><b>${m}+ pax:</b> ${b.join(', ')}</li>`).join('')}</ul>`:''}
+    <button class="btn ghost block" style="margin-top:10px" data-pk="${p.id}">Pesan paket ini</button></div></div>`).join('')}</div>
+  <div class="card" style="margin-top:14px"><b>Semua paket acara di meeting room sudah termasuk</b><ul class="fas">${PAKET_TERMASUK.map(f=>`<li>${f}</li>`).join('')}</ul></div></section>`}
+function pesanAcara(){
+  show(`<div class="wrap" style="max-width:640px"><p class="small muted" style="margin-top:18px">Acara & catering</p><h1 style="font-size:1.5rem">Pesan paket acara</h1>
+    <form class="card f" id="aF" novalidate style="margin-top:12px">
+      <label for="aP">Paket</label><select id="aP">${PAKET.map(p=>`<option value="${p.id}" ${p.id===E.pk?'selected':''}>${p.n} · ${rp(p.h)}/${p.u}</option>`).join('')}</select>
+      <div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="aT">Tanggal acara</label><input id="aT" type="date" min="${addK(TK,1)}" value="${E.tgl}"></div><div><label for="aJ">Jam mulai</label><input id="aJ" type="time" value="${E.jam}"></div></div>
+      <label for="aQ" id="aQl">Jumlah pax</label><input id="aQ" type="number" min="10" max="1000" value="${E.qty}" inputmode="numeric">
+      <div id="aNk" hidden><div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="aL">Lauk ayam (pilih satu)</label><select id="aL">${NK_LAUK.map(x=>`<option>${x}</option>`).join('')}</select></div>
+        <div><label for="aS">Sayur (pilih satu)</label><select id="aS">${NK_SAYUR.map(x=>`<option>${x}</option>`).join('')}</select></div></div>
+        <p class="hint">Sudah termasuk nasi putih, sambal, kerupuk, acar.</p>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="aAir" style="width:20px;height:20px;min-height:0"> Tambah air mineral (harga menyusul, konfirmasi via WA)</label>
+        <label for="aAl">Alamat antar</label><input id="aAl" placeholder="Alamat lengkap (antar ke seluruh kota)" autocomplete="street-address">
+        <label for="aAj">Jam antar</label><input id="aAj" type="time" value="11:00"><p class="hint">Ongkir dikonfirmasi setelah pesanan masuk. Minimal 10 box, pesan paling lambat H-1.</p></div>
+      <div id="aPr" hidden><p style="font-weight:800;margin-top:14px">Pilih menu prasmanan</p><div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">${Object.entries(PRS_OPT).map(([k,o])=>`<div><label for="ap_${k}">${{nasi:'Nasi (pilih 1)',ayam:'Lauk ayam (pilih 1)',ikan:'Lauk ikan (pilih 1)',sayur:'Sayur (pilih 1)',minum:'Minuman manis (pilih 1)'}[k]}</label><select id="ap_${k}">${o.map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('')}</div>
+        <p class="hint">Sudah termasuk sambal, kerupuk, acar, buah potong/dessert, peralatan saji & pemanas makanan. Harga Rp 55.000–70.000/pax tergantung menu (dikonfirmasi); total di bawah memakai harga mulai.</p>
+        <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-top:8px"><input type="checkbox" id="apStaf" style="width:20px;height:20px;min-height:0"> Staf penyaji (khusus ≥100 pax, harga dikonfirmasi)</label>
+        <p class="hint">Minimal 50 pax, booking paling lambat H-2. Mau menu custom? Tulis di kolom catatan.</p></div>
+      <div id="aBn" class="bn" aria-live="polite"></div>
+      <label for="aA">Nama acara</label><input id="aA" value="${esc(E.acara)}" placeholder="Contoh: Akad nikah keluarga" autocomplete="off">
+      <div class="g3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><label for="aN">Nama pemesan</label><input id="aN" value="${esc(E.nama)}" autocomplete="name"></div><div><label for="aH">No HP / WhatsApp</label><input id="aH" type="tel" value="${esc(E.hp)}" placeholder="08xx" autocomplete="tel"></div></div>
+      <label for="aC">Catatan (boleh kosong)</label><input id="aC" value="${esc(E.cat)}" placeholder="Contoh: menu tanpa pedas">
+      <div class="ln tot" style="margin-top:16px"><span>Total</span><span class="num" id="aTot"></span></div>
+      <div class="ln"><span>DP 30% (aturan contoh)</span><b class="num" id="aDp"></b></div>
+      <p class="err" id="aE" role="alert"></p>
+      <button class="btn block" style="margin-top:12px" id="aGo">Bayar DP sekarang</button>
+      <button class="btn ghost block" style="margin-top:8px" type="button" id="aWa">Konsultasi via WhatsApp</button></form></div>`);
+  const P=$('#aP'),Q=$('#aQ'),T=$('#aT');
+  const upd=()=>{const p=pkOf(P.value),q=+Q.value||0,bn=bonusOf(p.id,q),t=q*p.h;$('#aQl').textContent='Jumlah '+p.u+(p.id==='NK'?' (minimal 10)':'');$('#aNk').hidden=p.id!=='NK';$('#aPr').hidden=p.id!=='PRS';$('#apStaf').disabled=q<100;if(q<100)$('#apStaf').checked=false;if(p.id==='PRS')$('#aQl').textContent='Jumlah pax (minimal 50)';
+    $('#aTot').textContent=rp(t);$('#aDp').textContent=rp(Math.round(t*.3/1000)*1000);
+    load();const cl=evClash(T.value,[{pk:p.id}]);
+    $('#aBn').innerHTML=(bn.length?`<p class="bn-ok"><b>Bonus yang Anda dapat:</b> ${bn.join(', ')}</p>`:p.bonus.length?`<p class="hint">Bonus mulai ${p.bonus[p.bonus.length-1][0]} pax.</p>`:'')+(p.freeRoom?'<p class="bn-ok"><b>Gratis menginap 1 malam</b> kamar Grand Deluxe di tanggal acara.</p>':'')+(cl?`<p class="err">Meeting room tanggal ini sudah terpakai. Pilih tanggal lain atau konsultasi via WhatsApp.</p>`:'');
+    $('#aGo').disabled=!!cl};
+  [P,Q,T].forEach(x=>x.oninput=x.onchange=upd);upd();
+  $('#aWa').onclick=()=>toast('Di versi asli, tombol ini membuka WhatsApp hotel dengan rincian pesanan.');
+  $('#aF').onsubmit=e=>{e.preventDefault();Object.assign(E,{pk:P.value,tgl:T.value,jam:$('#aJ').value,qty:+Q.value||0,acara:$('#aA').value.trim(),nama:$('#aN').value.trim(),hp:$('#aH').value.trim(),cat:$('#aC').value.trim()});
+    if(E.qty<10){$('#aE').textContent='Minimal 10 '+pkOf(E.pk).u+'.';Q.focus();return}
+    if(E.tgl<=TK){$('#aE').textContent='Pesan paling lambat H-1: pilih tanggal mulai besok.';T.focus();return}
+    if(E.pk==='PRS'){if(E.qty<50){$('#aE').textContent='Prasmanan minimal 50 pax.';Q.focus();return}if(E.tgl<addK(TK,2)){$('#aE').textContent='Prasmanan dibooking paling lambat H-2: pilih tanggal mulai lusa.';T.focus();return}
+      E.prs={nasi:$('#ap_nasi').value,ayam:$('#ap_ayam').value,ikan:$('#ap_ikan').value,sayur:$('#ap_sayur').value,minum:$('#ap_minum').value,staf:$('#apStaf').checked}}
+    if(E.pk==='NK'){Object.assign(E,{lauk:$('#aL').value,sayur:$('#aS').value,air:$('#aAir').checked,alamat:$('#aAl').value.trim(),jamAntar:$('#aAj').value});if(!E.alamat){$('#aE').textContent='Isi alamat antar.';$('#aAl').focus();return}}
+    if(!E.nama){$('#aE').textContent='Isi nama pemesan.';$('#aN').focus();return}
+    if(E.hp.replace(/\D/g,'').length<9){$('#aE').textContent='Isi nomor HP/WA yang benar.';$('#aH').focus();return}
+    if(!E.acara)E.acara=pkOf(E.pk).n+' · '+E.nama;acaraBayar()}}
+function acaraBayar(){const p=pkOf(E.pk),t=E.qty*p.h,dp=Math.round(t*.3/1000)*1000;
+  show(`<div class="wrap" style="max-width:560px"><div class="card" style="margin-top:18px"><p class="small muted">Pembayaran DP simulasi</p><h1 style="font-size:1.4rem;margin-top:2px">${esc(p.n)}</h1>
+    <div class="ln" style="margin-top:8px"><span>${E.qty} ${p.u} × ${rp(p.h)}</span><b class="num">${rp(t)}</b></div><div class="ln"><span>${fullTgl(E.tgl)} · ${E.jam}</span></div>
+    ${bonusOf(p.id,E.qty).length?`<div class="ln"><span>Bonus: ${bonusOf(p.id,E.qty).join(', ')}</span></div>`:''}${p.id==='PRS'?`<div class="ln"><span>Menu: ${prsMenu(E.prs)} · harga final dikonfirmasi</span></div>`:''}${p.id==='NK'?`<div class="ln"><span>${E.lauk}, ${E.sayur}${E.air?', + air mineral (harga menyusul)':''} · antar ${E.jamAntar} ke ${esc(E.alamat)} · ongkir dikonfirmasi</span></div>`:''}${p.freeRoom?'<div class="ln"><span>Gratis kamar Grand Deluxe 1 malam</span></div>':''}
+    <div class="ln tot"><span>DP 30%</span><span class="num">${rp(dp)}</span></div>
+    <div class="seg" style="margin-top:12px">${['QRIS','Virtual Account','Kartu'].map((c,i)=>`<label><input type="radio" name="ec" value="${c}" ${c===E.cara?'checked':''}><span><b>${c==='Kartu'?'Kartu debit / kredit':c}</b></span></label>`).join('')}</div>
+    <div class="qr" role="img" aria-label="Kode QRIS contoh"></div>
+    <p class="sim"><b>Ini simulasi.</b> Tidak ada uang yang ditarik. Tekan tombol di bawah untuk pura-pura pembayaran berhasil.</p>
+    <button class="btn block" style="margin-top:14px" id="ePaid">Tandai sudah dibayar</button><button class="btn ghost block" style="margin-top:8px" id="eBack" type="button">Kembali</button><p class="err" id="eE" role="alert"></p></div></div>`);
+  $('#eBack').onclick=pesanAcara;
+  $('#ePaid').onclick=()=>{load();E.cara=$('[name=ec]:checked').value;const items=[{pk:p.id,qty:E.qty,harga:p.h,...(p.id==='NK'?{lauk:E.lauk,sayur:E.sayur,air:E.air}:p.id==='PRS'?E.prs:{})}];
+    if(evClash(E.tgl,items)){$('#eE').textContent='Maaf, meeting room tanggal ini baru saja dipesan. Silakan pilih tanggal lain.';return}
+    const ev={id:S.nid++,nama:E.acara,pemesan:E.nama,hp:E.hp,tgl:E.tgl,jam:E.jam,src:'Website',kode:'EV-'+(1000+Math.floor(Math.random()*9000)),items,catatan:E.cat,selesai:false};ev.ruang=evRuang(items);if(p.id==='NK')ev.antar={alamat:E.alamat,jam:E.jamAntar};S.events.push(ev);
+    S.pays.push({id:S.nid++,d:TK,jam:jamNow(),src:'event',kind:'dp',eventId:ev.id,amt:dp,cara:E.cara+' (website)',ket:'DP acara website · '+ev.nama});
+    const fr=p.freeRoom?freeRoomFor(ev):null;save();
+    show(`<div class="wrap" style="max-width:560px"><div class="card" style="margin-top:24px;text-align:center"><div class="ok-ic" aria-hidden="true">✓</div>
+      <h1 style="font-size:1.5rem">DP diterima</h1><p class="muted" style="margin-top:4px">Pesanan acara atas nama <b>${esc(ev.pemesan)}</b> sudah tercatat.</p>
+      <p class="small muted" style="margin-top:16px">Kode booking</p><p class="kode num">${ev.kode}</p>
+      <div style="text-align:left;margin-top:12px"><div class="ln"><span>Paket</span><b>${esc(p.n)}</b></div><div class="ln"><span>Tanggal</span><b>${fullTgl(ev.tgl)} · ${ev.jam}</b></div>
+        <div class="ln"><span>Jumlah</span><b>${ev.items[0].qty} ${p.u}</b></div><div class="ln"><span>Total</span><b class="num">${rp(t)}</b></div><div class="ln"><span>DP (${E.cara})</span><b class="num">${rp(dp)}</b></div>
+        ${fr?`<div class="ln"><span>Kamar gratis</span><b>R.${fr.room} Grand Deluxe, ${tgl(fr.in)}–${tgl(fr.out)}</b></div>`:p.freeRoom?'<div class="ln"><span>Kamar gratis</span><b>Akan diatur petugas hotel</b></div>':''}</div>
+      <div style="display:grid;gap:8px;margin-top:14px"><a class="btn" href="hotel.html">Lihat di Sistem Hotel (untuk demo)</a><button class="btn dark" type="button" id="again2">Kembali ke beranda</button></div></div></div>`);
+    $('#again2').onclick=beranda};
 }
 
 /* ---------- langkah booking ---------- */
 const steps=n=>`<div class="steps" aria-label="Langkah">${['Pilih kamar','Data tamu','Bayar'].map((s,i)=>`<span class="${i<n?'on':''}" ${i===n-1?'aria-current="step"':''}>${i+1}. ${s}</span>`).join('')}</div>`;
 const sumBar=()=>`<div class="sum"><span>${tgl(B.in)} – ${tgl(B.out)} · ${nights()} malam · ${B.tamu} tamu</span><button type="button" id="ubah">Ubah</button></div>`;
-function avail(r){S=load();
+function avail(r){load();
   if(!isFree(r.no,B.in,B.out))return'Sudah dipesan';
-  if(B.in===TK&&(S.roomSt[r.no]==='perbaikan'))return'Tidak tersedia';
-  if(B.tamu>KAP[r.tipe])return'Maks '+KAP[r.tipe]+' orang';
+  if(B.in===TK&&(S.roomSt[r.no]==='OOO'||stayOf(r.no)))return'Tidak tersedia';
+  if(B.tamu>r.kap+1)return'Maks '+(r.kap+1)+' orang';
   return null}
 function pilihKamar(){
   const list=ROOMS.map(r=>({r,why:avail(r)}));const free=list.filter(x=>!x.why).length;
   show(`<div class="wrap">${steps(1)}<h1 style="font-size:1.5rem">Pilih kamar</h1>${sumBar()}
     <p class="small muted" style="margin-top:10px">${free} dari ${ROOMS.length} kamar tersedia di tanggal ini. Kamar yang sudah dipesan tetap ditampilkan.</p>
     <div class="rooms">${list.map(({r,why})=>`<div class="room ${why?'off':''}"><span class="no">${r.no}</span>
-      <div><b>Kamar ${r.no} · ${r.tipe}</b><p class="small muted">Maks ${KAP[r.tipe]} orang · ${rp(r.harga)}/malam</p>
+      <div><b>Kamar ${r.no} · ${rName(r)}</b><p class="small muted">${r.kap} orang (+1 extra bed) · ${rp(r.harga)}/malam</p>
       <p style="margin-top:4px">${why?`<span class="badge bk">${why}</span>`:`<span class="badge ok">Tersedia</span>`}</p></div>
       <div class="act"><span class="num"><b>${rp(r.harga*nights())}</b> <span class="small muted">total ${nights()} malam</span></span>
       <button class="btn" data-room="${r.no}" ${why?'disabled aria-disabled="true"':''}>${why?'Tidak tersedia':'Pilih kamar ini'}</button></div></div>`).join('')}</div></div>`);
@@ -234,7 +382,7 @@ function dataTamu(){
       <p class="err" id="dE" role="alert"></p>
       <button class="btn block" style="margin-top:12px">Lanjut ke pembayaran</button></form>
     <div class="card"><b>Ringkasan</b><div style="margin-top:8px">
-      <div class="ln"><span>Kamar ${r.no} · ${r.tipe}</span></div>
+      <div class="ln"><span>Kamar ${r.no} · ${rName(r)}</span></div>
       <div class="ln"><span>${fullTgl(B.in)} – ${fullTgl(B.out)}</span></div>
       <div class="ln"><span>${nights()} malam × ${rp(r.harga)}</span><b class="num">${rp(nights()*r.harga)}</b></div></div>
       <button class="btn ghost block" style="margin-top:10px" id="gantiK" type="button">Ganti kamar</button></div></div></div>`);
@@ -259,7 +407,7 @@ function bayar(){
       <label><input type="radio" name="cara" value="Kartu" ${B.cara==='Kartu'?'checked':''}><span><b>Kartu debit / kredit</b><span class="small muted">Visa / Mastercard</span></span></label></div>
       <button class="btn block" style="margin-top:16px" id="payGo">Bayar sekarang</button>
       <p class="hint" style="margin-top:8px">Di versi asli, pembayaran lewat payment gateway resmi (dipilih bersama pemilik hotel).</p></form>
-    <div class="card"><b>Ringkasan</b><div style="margin-top:8px"><div class="ln"><span>${esc(B.nama)} · ${esc(B.hp)}</span></div><div class="ln"><span>Kamar ${B.room} · ${room(B.room).tipe}</span></div>
+    <div class="card"><b>Ringkasan</b><div style="margin-top:8px"><div class="ln"><span>${esc(B.nama)} · ${esc(B.hp)}</span></div><div class="ln"><span>Kamar ${B.room} · ${rName(room(B.room))}</span></div>
       <div class="ln"><span>${nights()} malam</span><b class="num">${rp(t)}</b></div><div class="ln tot"><span>Dibayar sekarang</span><span class="num" id="nowAmt">${rp(B.plan==='DP'?dpB():t)}</span></div></div></div></div></div>`);
   $('#ubah').onclick=ubahTanggal;
   $$('[name=plan]').forEach(x=>x.onchange=()=>{B.plan=x.value;$('#nowAmt').textContent=rp(B.plan==='DP'?dpB():t)});
@@ -279,18 +427,20 @@ function simulasi(){
     <button class="btn ghost block" style="margin-top:8px" id="back" type="button">Kembali</button><p class="err" id="pE" role="alert"></p></div></div>`);
   $('#back').onclick=bayar;
   $('#paid').onclick=()=>{
-    S=load();
+    load();
     if(!isFree(B.room,B.in,B.out)){$('#pE').textContent='Maaf, kamar ini baru saja dipesan orang lain. Silakan pilih kamar lain.';return}
     const kode='HC-'+(1000+Math.floor(Math.random()*9000));
-    const r={id:S.nid++,nama:B.nama,hp:B.hp,ktp:'—',tamu:B.tamu,room:B.room,in:B.in,out:B.out,dp:amt,status:'dipesan',src:'Website',kode,email:B.email,catatan:B.cat};
-    S.res.push(r);S.pays.push({d:TK,src:'kamar',amt,ket:'Booking website '+r.room+' · '+r.nama,cara:B.cara});save();
+    const rm=room(B.room);
+    const r={id:S.nid++,nama:B.nama,hp:B.hp,ktp:'—',orang:B.tamu,room:rm.no,room0:rm.no,in:B.in,out:B.out,status:'dipesan',src:'Website',kode,email:B.email,catatan:B.cat,
+      rate:rm.harga,disc:{t:'rp',v:0},bf:true,ciJam:'14:00',coJam:'12:00',moves:[],exts:[],payMode:'Non-tunai'};
+    S.res.push(r);S.pays.push({id:S.nid++,d:TK,jam:jamNow(),src:'kamar',kind:'dp',resId:r.id,amt,ket:'Booking website R.'+r.room+' · '+r.nama,cara:B.cara+' (website)'});save();
     sukses(r,amt)};
 }
 function sukses(r,amt){
   show(`<div class="wrap" style="max-width:560px"><div class="card" style="margin-top:24px;text-align:center"><div class="ok-ic" aria-hidden="true">✓</div>
     <h1 style="font-size:1.5rem">Pembayaran berhasil</h1><p class="muted" style="margin-top:4px">Kamar sudah dipesan atas nama <b>${esc(r.nama)}</b>.</p>
     <p class="small muted" style="margin-top:16px">Kode booking</p><p class="kode num">${r.kode}</p>
-    <div style="text-align:left;margin-top:12px"><div class="ln"><span>Kamar</span><b>${r.room} · ${room(r.room).tipe}</b></div>
+    <div style="text-align:left;margin-top:12px"><div class="ln"><span>Kamar</span><b>${r.room} · ${rName(room(r.room))}</b></div>
       <div class="ln"><span>Masuk</span><b>${fullTgl(r.in)}</b></div><div class="ln"><span>Keluar</span><b>${fullTgl(r.out)}</b></div>
       <div class="ln"><span>Dibayar (${B.cara})</span><b class="num">${rp(amt)}</b></div>
       <div class="ln"><span>Status</span><b>${amt>=totalB()?'Lunas':'DP · sisa '+rp(totalB()-amt)+' dibayar di hotel'}</b></div></div>
@@ -300,6 +450,7 @@ function sukses(r,amt){
   $('#wa').onclick=()=>toast('Di versi asli, bukti booking dikirim otomatis ke WA tamu.');
   $('#again').onclick=()=>{Object.assign(B,{room:null,nama:'',hp:'',email:'',cat:''});beranda()};
 }
+$$('.hn-c').forEach(e=>e.textContent=HOTEL_NAME);document.title=HOTEL_NAME+' · Website contoh';
 $('#home').onclick=beranda;
 $('#topBook').onclick=()=>{if(!$('#sF'))beranda();$('#sI').focus();$('.search')&&$('.search').scrollIntoView({behavior:'smooth',block:'center'})};
 beranda();

@@ -3,54 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2B47D6">
+<meta name="theme-color" content="#1E1B18">
 <title>Contoh Sistem Usaha · Pilih sistem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2F4FA;--ink:#141A2E;--muted:#5A6275;--line:#E3E7F0;--brand:#2B47D6;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:root{--bg:#FAF7F1;--card:#FFFDF9;--panel:#F1EBE0;--ink:#1E1B18;--muted:#6B5F52;--line:#E4DACA;--char:#1E1B18;--gold:#C9A044;--gold-l:#E2C27A;--gold-d:#9C7A2E;--gold-t:#6E5420;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}
-body{margin:0;line-height:1.5;-webkit-font-smoothing:antialiased}
-:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:12px}
-.top{background:var(--brand);color:#fff;padding:22px 18px 80px;border-radius:0 0 28px 28px}
+body{margin:0;line-height:1.5;-webkit-font-smoothing:antialiased;background:var(--bg)}
+:focus-visible{outline:3px solid var(--gold-d);outline-offset:3px;border-radius:12px}
+.top{color:#F3EADB;padding:26px 18px 88px;border-radius:0 0 28px 28px;border-bottom:2px solid var(--gold);background-color:var(--char);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C9A044' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M32 10 L54 32 L32 54 L10 32Z'/%3E%3Crect x='16.5' y='16.5' width='31' height='31'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#1E1B18,#141210)}
 .in{max-width:980px;margin:0 auto}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.badge{font-size:.75rem;font-weight:700;background:#FFD54A;color:#3A2C00;padding:5px 11px;border-radius:99px;white-space:nowrap}
-h1{margin:4px 0 0;font-size:1.6rem;font-weight:800;line-height:1.2}
-.top p{margin:0;opacity:.88}
-main{max-width:980px;margin:-56px auto 0;padding:0 16px 40px;display:grid;gap:14px}
-a.card{display:flex;gap:16px;align-items:center;background:#fff;border-radius:24px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(20,26,46,.05),0 8px 22px rgba(20,26,46,.07);border:2px solid transparent;min-height:120px}
-a.card:hover{border-color:var(--c)}
-.ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--s);color:var(--t)}
+.logo{height:72px;display:block;margin-bottom:12px}
+.badge{font-size:.75rem;font-weight:700;background:#F3E3B5;color:#4A3812;border:1px solid var(--gold);padding:5px 11px;border-radius:99px;white-space:nowrap}
+.top p{margin:0;color:#D9CDB8}
+.top .hn{font-family:"Cinzel",Georgia,serif;color:var(--gold-l);letter-spacing:.06em;font-weight:700;font-size:.95rem;margin-top:2px}
+h1{margin:6px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.2rem;font-weight:700;line-height:1.1;color:#FFF8EA}
+main{max-width:980px;margin:-60px auto 0;padding:0 16px 40px;display:grid;gap:14px}
+a.card{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:22px;padding:20px;text-decoration:none;color:inherit;border:1px solid #ECE3D4;border-top:3px solid var(--c);box-shadow:0 1px 2px rgba(30,27,24,.04),0 10px 26px rgba(30,27,24,.07);min-height:120px;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(30,27,24,.12)}
+.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--s);color:var(--t)}
 .ic svg{width:30px;height:30px}
-.card h2{margin:0;font-size:1.2rem;font-weight:800}
+.card h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:700}
 .card p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
-.card .go{margin-left:auto;font-size:1.6rem;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.card .go{margin-left:auto;font-size:1.6rem;color:var(--gold-d)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tags span{font-size:.76rem;font-weight:700;background:var(--s);color:var(--t);padding:3px 9px;border-radius:99px}
-.note{font-size:.86rem;color:#4A3F12;background:#FFF8DB;border-radius:16px;padding:12px 14px;margin:0}
+.note{font-size:.86rem;color:#4A3A14;background:#F6EDD6;border:1px solid #E8D7A8;border-radius:16px;padding:12px 14px;margin:0}
 @media (min-width:860px){main{grid-template-columns:repeat(3,1fr)}a.card{flex-direction:column;align-items:flex-start}.card .go{display:none}.note{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="row"><div><p>Assalamualaikum, Bang</p><h1>Pilih sistem</h1><p style="margin-top:4px">Hotel dan warung kopi dibuat sebagai sistem terpisah.</p></div><span class="badge">Contoh tampilan</span></div>
+  <div class="row"><div><img class="logo" src="logo-full.png" alt="" width="87" height="72"><p>Assalamualaikum, Bang</p><h1>Pilih sistem</h1></div><span class="badge">Contoh tampilan</span></div>
 </div></header>
 <main>
-  <a class="card" href="hotel.html" style="--c:#0D9488;--s:#D9F3EF;--t:#115E59">
+  <a class="card" href="hotel.html" style="--c:#C9A044;--s:#F4EBD6;--t:#6E5420">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 19V7M3 13h18v6M21 19v-4a3 3 0 0 0-3-3h-7v1M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg></span>
-    <span><h2>Sistem Hotel</h2><p>Kamar, reservasi, check-in/out, kartu kunci, housekeeping, kasir cafe yang tersambung ke tagihan kamar, gaji & kasbon, laporan.</p>
+    <span><h2>Sistem Hotel</h2><p>Kamar, reservasi, check-in/out, kartu kunci, housekeeping, kasir cafe yang tersambung ke tagihan kamar, piutang, acara & catering, laporan harian.</p>
     <span class="tags"><span>Front office</span><span>Cafe</span><span>Pemilik</span></span></span><span class="go" aria-hidden="true">›</span></a>
-  <a class="card" href="warkop.html" style="--c:#E8641C;--s:#FDEBDD;--t:#9A3412">
-    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></span>
-    <span><h2>Sistem Warung Kopi</h2><p>Kasir Warkop 1 & Warkop 2, catatan pembelian bahan, gaji & kasbon, laporan per outlet.</p>
-    <span class="tags"><span>Kasir</span><span>2 outlet</span><span>Pemilik</span></span></span><span class="go" aria-hidden="true">›</span></a>
-  <a class="card" href="website.html" style="--c:#2B47D6;--s:#E8ECFF;--t:#1C2F9E">
+  <a class="card" href="website.html" style="--c:#1E1B18;--s:#F1EBE0;--t:#1E1B18">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
-    <span><h2>Website Hotel</h2><p>Website untuk tamu: cek kamar kosong, pesan & bayar online (simulasi), berita, ulasan Google. Booking langsung masuk Sistem Hotel.</p>
+    <span><h2>Website Hotel</h2><p>Website untuk tamu: cek kamar kosong, pesan & bayar online (simulasi), paket acara & catering, berita, ulasan Google. Booking langsung masuk Sistem Hotel.</p>
     <span class="tags"><span>Tamu</span><span>Booking online</span></span></span><span class="go" aria-hidden="true">›</span></a>
-  <p class="note"><b>Ini contoh tampilan.</b> Semua nama, harga, dan angka adalah contoh (fiktif). Data yang Abang coba hanya tersimpan di HP/laptop ini.</p>
+  <a class="card" href="warkop.html" style="--c:#C2410C;--s:#FDEBDD;--t:#9A3412">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></span>
+    <span><h2>Sistem Warung Kopi</h2><p>Usaha terpisah dari hotel. Kasir Warkop 1 & Warkop 2, pembelian bahan, gaji & kasbon, laporan per outlet.</p>
+    <span class="tags"><span>Kasir</span><span>2 outlet</span><span>Pemilik</span></span></span><span class="go" aria-hidden="true">›</span></a>
+  <p class="note"><b>Ini contoh tampilan.</b> Nama tamu, karyawan, dan angka transaksi adalah contoh (fiktif). Data yang Abang coba hanya tersimpan di HP/laptop ini.</p>
 </main>
+<script src="hotel-data.js"></script>
+<script>document.querySelector('.logo').alt=HOTEL_NAME</script>
 </body>
 </html>
