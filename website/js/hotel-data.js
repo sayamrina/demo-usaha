@@ -1,7 +1,9 @@
 /* Data & logika bersama Sistem Hotel + Website (DATA CONTOH, fiktif) */
 /* Nama yang tampil di demo publik. Ganti di sini untuk versi khusus klien. */
-const HOTEL_NAME='Hotel Contoh';
-const CAFE_NAME='Cafe';
+const HOTEL_NAME='Cempaka House Syariah';
+const HOTEL_ADDR='Jl. Arifin Ahmad No. 58, Pekanbaru, Riau';
+const HOTEL_WA='0811-7545-700';
+const CAFE_NAME='Radja Koffie Platinum';
 /* ---------- helper ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const pad=n=>String(n).padStart(2,'0');
